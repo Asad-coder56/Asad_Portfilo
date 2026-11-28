@@ -340,5 +340,30 @@ export const projectsData = [
         liveDemo: "https://phantom-products.vercel.app/",
         status: "Completed",
         color: "slate"
+    },
+    {
+        id: 15,
+        slug: "wise-ai",
+        title: "WISE AI",
+        subtitle: "AI-Powered Student Performance Predictor & Syllabus Recommender",
+        period: "2024 – 2025",
+        role: "Project Leader & Full Stack Developer",
+        ownership: "Final-Year Project (BS Software Engineering)",
+        category: "AI/ML",
+        description: "Predicts average academic performance of school students (Class 1–10) using Random Forest Regressor trained on a 20,000-record Kaggle dataset. Generates bilingual (English/Urdu) syllabus recommendations and study tasks for weak subjects.",
+        fullDescription: "WISE AI is a full-stack AI-driven student performance prediction platform developed as the Final-Year Project for BS Software Engineering at the University of Mianwali. As Project Leader & Full Stack Developer, built the prediction engine using scikit-learn's Random Forest Regressor trained on a public 20,000-record Kaggle dataset (features: attendance, study hours, previous performance, subject scores). Applied feature standardization, 80/20 train-test split, and evaluated the model with R², MSE, and MAE metrics. Built a FastAPI microservice to serve predictions and a React.js frontend with Node.js/MongoDB backend. Generates bilingual (English/Urdu) syllabus recommendations and personalized study tasks for subjects where students score below threshold.",
+        tech: ["Python", "scikit-learn", "FastAPI", "React.js", "Node.js", "MongoDB", "JWT", "pandas", "NumPy"],
+        features: [
+            "Random Forest Regressor Model: Trained on 20,000-Record Kaggle Dataset (attendance, study hours, scores)",
+            "Feature Standardization, 80/20 Train-Test Split, R² / MSE / MAE Evaluation",
+            "FastAPI ML Microservice Serving Real-Time Predictions",
+            "Bilingual (English/Urdu) Syllabus Recommendations for Weak Subjects",
+            "Personalized Study Task Generator Based on Subject Performance Gaps",
+            "React.js Frontend with Node.js + MongoDB Backend & JWT Auth"
+        ],
+        github: "https://github.com/Asad-coder56",
+        liveDemo: false,
+        status: "Completed",
+        color: "teal"
     }
 ];

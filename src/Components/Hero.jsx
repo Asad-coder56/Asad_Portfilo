@@ -1,411 +1,706 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   FaGithub, FaLinkedin, FaEnvelope, FaArrowRight,
-  FaMapMarkerAlt, FaCopy, FaCheck, FaTerminal, FaCode, FaServer, FaDatabase, FaBrain
+  FaMapMarkerAlt, FaCopy, FaCheck, FaTerminal,
+  FaCode, FaRocket, FaStar,
 } from 'react-icons/fa';
 import profileImg from '../assets/WhatsApp Image 2026-02-23 at 9.08.38 PM.jpeg';
+import { siteConfig } from '../config/siteConfig.js';
+import { MagneticButton, TiltCard } from './InteractiveEffects.jsx';
 
-const ROLES = [
-  'Full-Stack Developer',
-  'React 19 & Frontend Engineer',
-  'Node.js & REST API Architect',
-  'AI & SaaS Solution Developer',
+/* ─── fade-up animation preset ─── */
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+});
+
+/* ─── stat chips ─── */
+const STATS = [
+  { icon: FaRocket, value: '15', label: 'Projects' },
+  { icon: FaStar,   value: siteConfig.owner.experienceYears, label: 'Yrs Exp' },
+  { icon: FaCode,   value: 'MERN', label: '· AI' },
 ];
 
-const Hero = ({ setActiveSection, scrollToSection }) => {
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
+const ROLES = [siteConfig.owner.roleTitle, 'React Engineer', 'Node.js Expert', 'AI Systems Builder'];
+
+const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed }) => {
   const [copied, setCopied] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [typedText, setTypedText] = useState('');
   const sectionRef = useRef(null);
-  const observerRef = useRef(null);
+
+  /* ── typewriter for role title ── */
+  const roleRef = useRef(0);
+  const charRef = useRef(0);
+  const dirRef  = useRef(1); // 1 = typing, -1 = deleting
+  const timerRef = useRef(null);
 
   useEffect(() => {
-    const check = () => setIsDark(document.documentElement.classList.contains('dark'));
-    check();
-    const obs = new MutationObserver(check);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => obs.disconnect();
+    let active = true;
+    const tick = () => {
+      if (!active) return;
+      const role = ROLES[roleRef.current];
+      if (dirRef.current === 1) {
+        charRef.current += 1;
+        setTypedText(role.slice(0, charRef.current));
+        if (charRef.current === role.length) {
+          dirRef.current = -1;
+          timerRef.current = setTimeout(tick, 1800);
+          return;
+        }
+      } else {
+        charRef.current -= 1;
+        setTypedText(role.slice(0, charRef.current));
+        if (charRef.current === 0) {
+          roleRef.current = (roleRef.current + 1) % ROLES.length;
+          dirRef.current = 1;
+        }
+      }
+      timerRef.current = setTimeout(tick, dirRef.current === 1 ? 55 : 32);
+    };
+    timerRef.current = setTimeout(tick, 450);
+    return () => {
+      active = false;
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
   }, []);
 
+  /* ── intersection observer ── */
   useEffect(() => {
-    const current = ROLES[roleIndex];
-    let timeout;
-    if (!isDeleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 80);
-    } else if (!isDeleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 42);
-    } else {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, isDeleting, roleIndex]);
-
-  useEffect(() => {
-    if (!observerRef.current) {
-      observerRef.current = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActiveSection('home'); },
-        { threshold: 0.3 }
-      );
-    }
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setActiveSection('home'); },
+      { threshold: 0.25 }
+    );
     const el = sectionRef.current;
-    if (el) observerRef.current.observe(el);
-    return () => { if (el) observerRef.current?.unobserve(el); };
+    if (el) obs.observe(el);
+    return () => { if (el) obs.unobserve(el); };
   }, [setActiveSection]);
 
   const handleCopyConfig = () => {
-    navigator.clipboard.writeText(`const developer = { name: "Asad Kamal Shah", role: "Full-Stack Dev", stack: ["React.js", "Node.js", "MySQL"], hired: "full-time after 3 months" };`);
+    navigator.clipboard.writeText(
+      `const builder = { name: "${siteConfig.owner.fullName}", role: "${siteConfig.owner.roleTitle}", stack: ["React.js", "Node.js", "MySQL", "Python"] };`
+    );
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const socials = [
-    { icon: FaGithub, url: 'https://github.com/Asad-coder56', label: 'GitHub' },
-    { icon: FaLinkedin, url: 'https://www.linkedin.com/in/muhammad-asad-kamal-shah-076053318', label: 'LinkedIn' },
-    { icon: FaEnvelope, url: 'mailto:kamalasad57@gmail.com', label: 'Email' },
-  ];
-
-  const stats = [
-    { value: '2+', label: 'Years Exp.' },
-    { value: '14+', label: 'Projects' },
-    { value: 'MERN', label: 'Core Stack' },
-  ];
-
-  const floatingBadges = [
-    { icon: FaCode, text: 'React.js', pos: '-top-4 -left-4', color: isDark ? '#64ffda' : '#1d4ed8' },
-    { icon: FaServer, text: 'Node.js', pos: 'top-1/4 -right-6', color: isDark ? '#34d399' : '#047857' },
-    { icon: FaDatabase, text: 'MySQL / Mongo', pos: 'bottom-16 -left-6', color: isDark ? '#a78bfa' : '#6d28d9' },
-    { icon: FaBrain, text: 'OpenAI API', pos: '-bottom-4 right-2', color: isDark ? '#fb923c' : '#c2410c' },
+    { icon: FaGithub,   url: siteConfig.socials.github,   label: 'GitHub' },
+    { icon: FaLinkedin, url: siteConfig.socials.linkedin,  label: 'LinkedIn' },
+    { icon: FaEnvelope, url: siteConfig.socials.email,     label: 'Email' },
   ];
 
   return (
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-screen flex items-center overflow-hidden"
-      style={{ scrollMarginTop: 0 }}
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-14"
     >
-      {/* Background grid & orbs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 grid-pattern" />
-
+      {/* ── Studio-Grade Architectural Background ── */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* 1. Visible multi-layered ambient studio lighting */}
         <div
-          className="absolute -top-40 -right-20 w-[700px] h-[700px] rounded-full blur-[130px] opacity-60"
+          className="absolute inset-0"
           style={{
-            background: isDark
-              ? 'radial-gradient(circle, rgba(100,255,218,0.08) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(37,99,235,0.08) 0%, transparent 70%)'
+            background: `
+              radial-gradient(ellipse 65% 55% at 78% 35%, var(--accent-glow) 0%, transparent 65%),
+              radial-gradient(ellipse 50% 45% at 12% 20%, var(--accent-subtle) 0%, transparent 60%),
+              radial-gradient(ellipse 55% 50% at 85% 88%, var(--mesh-2) 0%, transparent 65%)
+            `,
           }}
         />
+
+        {/* 2. Crisp architectural blueprint grid with radial fade */}
         <div
-          className="absolute -bottom-20 -left-20 w-[500px] h-[500px] rounded-full blur-[110px] opacity-60"
+          className="absolute inset-0"
           style={{
-            background: isDark
-              ? 'radial-gradient(circle, rgba(29,52,97,0.80) 0%, transparent 70%)'
-              : 'radial-gradient(circle, rgba(99,102,241,0.06) 0%, transparent 70%)'
+            backgroundImage: `
+              linear-gradient(to right, var(--border) 1px, transparent 1px),
+              linear-gradient(to bottom, var(--border) 1px, transparent 1px)
+            `,
+            backgroundSize: '56px 56px',
+            opacity: 0.55,
+            WebkitMaskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 95%)',
+            maskImage: 'radial-gradient(ellipse 85% 75% at 50% 40%, #000 30%, transparent 95%)',
           }}
+        />
+
+        {/* 3. Perspective 3D horizon grid at the base of the Hero */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[42%] overflow-hidden opacity-45"
+          style={{
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%)',
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%)',
+          }}
+        >
+          <div
+            className="w-full h-[200%] origin-bottom"
+            style={{
+              backgroundImage: `
+                linear-gradient(to right, var(--border-accent) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--border-accent) 1px, transparent 1px)
+              `,
+              backgroundSize: '64px 48px',
+              transform: 'perspective(520px) rotateX(64deg) translateY(-10%)',
+            }}
+          />
+        </div>
+
+        {/* 4. Soft breathing studio aura behind the right showcase */}
+        <motion.div
+          className="absolute top-[12%] right-[6%] w-[460px] h-[460px] rounded-full blur-[95px]"
+          style={{ background: 'var(--accent-strong)' }}
+          animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
+          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+        />
+
+        {/* 5. Precision SVG orbital compass behind right showcase (desktop) */}
+        <div className="hidden lg:flex items-center justify-center absolute top-1/2 right-[7%] -translate-y-1/2 w-[540px] h-[540px]">
+          <motion.svg
+            viewBox="0 0 500 500"
+            className="w-full h-full opacity-55"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+          >
+            <circle
+              cx="250"
+              cy="250"
+              r="238"
+              fill="none"
+              stroke="var(--border-accent)"
+              strokeWidth="1"
+              strokeDasharray="6 10"
+            />
+            <circle
+              cx="250"
+              cy="250"
+              r="190"
+              fill="none"
+              stroke="var(--border)"
+              strokeWidth="1"
+            />
+            <circle cx="250" cy="12" r="4" fill="var(--accent)" />
+            <circle cx="250" cy="488" r="3" fill="var(--accent-2)" opacity="0.7" />
+          </motion.svg>
+
+          <motion.svg
+            viewBox="0 0 500 500"
+            className="absolute inset-0 w-full h-full opacity-40"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+          >
+            <circle
+              cx="250"
+              cy="250"
+              r="146"
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="1"
+              strokeDasharray="24 14 4 14"
+            />
+          </motion.svg>
+        </div>
+
+        {/* 6. Subtle diagonal light sweep */}
+        <div
+          className="absolute -top-20 left-[15%] w-[120%] h-36 -rotate-12 blur-2xl opacity-45"
+          style={{
+            background: 'linear-gradient(90deg, transparent, var(--accent-glow), transparent)',
+          }}
+        />
+
+        {/* 7. Bottom horizon hairline */}
+        <div
+          className="absolute bottom-0 inset-x-0 h-px opacity-80"
+          style={{ background: 'linear-gradient(90deg, transparent 5%, var(--border-accent) 50%, transparent 95%)' }}
         />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-10 pt-28 pb-20">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center">
 
-          {/* LEFT COLUMN */}
-          <div className="flex-1 flex flex-col items-center text-center lg:items-start lg:text-left order-2 lg:order-1">
+          {/* ═══════════════════════════════════════════════
+              LEFT — Headline, description, CTAs
+          ═══════════════════════════════════════════════ */}
+          <div className="lg:col-span-7 min-w-0 flex flex-col items-start text-left">
 
-            {/* Available pill badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-semibold"
-              style={{
-                border: isDark ? '1px solid rgba(52,211,153,0.40)' : '1px solid rgba(16,185,129,0.35)',
-                background: isDark ? 'rgba(52,211,153,0.08)' : 'rgba(16,185,129,0.08)',
-                color: isDark ? '#34d399' : '#047857',
-              }}
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              Available for Full-Stack & Frontend Work
-            </div>
-
-            {/* Headline */}
-            <h1 className="font-black leading-[1.06] tracking-tighter mb-6">
-              <span className="block text-[clamp(2.5rem,7vw,4.8rem)]" style={{ color: 'var(--text-primary)' }}>
-                Hi, I'm Asad.
-              </span>
+            {/* Availability badge */}
+            <motion.div {...fadeUp(0)} className="mb-4 max-w-full">
               <span
-                className="block text-[clamp(2.5rem,7vw,4.8rem)]"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase font-semibold border max-w-full"
+                style={{
+                  borderColor: 'var(--border-accent)',
+                  background: 'var(--accent-subtle)',
+                  color: 'var(--accent)',
+                }}
+              >
+                <span className="relative flex h-2 w-2 flex-shrink-0">
+                  <span
+                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
+                    style={{ background: 'var(--accent)' }}
+                  />
+                  <span
+                    className="relative inline-flex h-2 w-2 rounded-full"
+                    style={{ background: 'var(--accent)' }}
+                  />
+                </span>
+                <span className="truncate">{siteConfig.owner.availabilityBadge}</span>
+              </span>
+            </motion.div>
+
+            {/* ── Main headline ── */}
+            <motion.h1
+              {...fadeUp(0.08)}
+              className="font-display font-black tracking-tight leading-[1.06] text-[clamp(1.95rem,5vw,4.2rem)] mb-3.5 w-full"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Building{' '}
+              <span
+                className="relative inline-block"
+                style={{
+                  background: 'linear-gradient(120deg, var(--accent), var(--accent-2))',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text',
+                }}
+              >
+                digital products
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full"
+                  style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
+                  initial={{ scaleX: 0, originX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </span>
+              <br />
+              that{' '}
+              <span style={{ color: 'var(--text-primary)' }}>scale &amp; grow.</span>
+            </motion.h1>
+
+            {/* Typewriter role */}
+            <motion.div {...fadeUp(0.16)} className="mb-5 h-7 flex items-center">
+              <span
+                className="font-mono text-sm sm:text-base font-semibold tracking-wide"
                 style={{ color: 'var(--accent)' }}
               >
-                Kamal Shah
+                {typedText}
+                <span
+                  className="inline-block w-[2px] h-[1em] ml-[1px] align-middle animate-pulse"
+                  style={{ background: 'var(--accent)' }}
+                />
               </span>
-            </h1>
-
-            {/* Typewriter terminal box */}
-            <div
-              className="flex items-center gap-2.5 h-10 mb-7 px-4 py-2 rounded-xl max-w-xs lg:max-w-md w-full lg:w-auto"
-              style={{
-                background: 'var(--bg-surface)',
-                border: `1px solid var(--border)`,
-              }}
-            >
-              <span className="font-mono text-xs font-bold" style={{ color: 'var(--accent)' }}>›_</span>
-              <span className="font-mono text-sm font-semibold tracking-wide" style={{ color: 'var(--text-primary)' }}>
-                {displayed}
-                <span className="inline-block w-0.5 h-[1.1em] ml-0.5 align-middle animate-pulse" style={{ background: 'var(--accent)' }} />
-              </span>
-            </div>
+            </motion.div>
 
             {/* Bio */}
-            <p className="max-w-xl mb-8 text-[15px] sm:text-base leading-[1.82] font-light" style={{ color: 'var(--text-muted)' }}>
-              Full-Stack Developer with{' '}
+            <motion.p
+              {...fadeUp(0.22)}
+              className="max-w-xl w-full mb-6 text-[14.5px] sm:text-[15px] leading-relaxed"
+              style={{ color: 'var(--text-muted)' }}
+            >
+              I&apos;m{' '}
+              <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                {siteConfig.owner.fullName}
+              </strong>{' '}
+              — Full-Stack Developer with{' '}
               <span className="font-semibold" style={{ color: 'var(--accent)' }}>2+ years</span>{' '}
-              of production experience at{' '}
-              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>MRA Developers</span>.
-              {' '}Built live platforms with React.js, Node.js, MySQL & Authorize.net. Led{' '}
-              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>CueMetrics</span>
-              {' '}and co-developed{' '}
-              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>TrueNorth</span>.
-              {' '}Based in{' '}
+              shipping live React, Node.js, MySQL &amp; Python AI platforms. Based in{' '}
               <span className="inline-flex items-center gap-1 font-medium" style={{ color: 'var(--text-primary)' }}>
-                <FaMapMarkerAlt className="text-xs text-rose-500" /> Islamabad, Pakistan.
+                <FaMapMarkerAlt className="text-xs" style={{ color: 'var(--accent)' }} />
+                {siteConfig.owner.location}.
               </span>
-            </p>
+            </motion.p>
 
-            {/* Stats */}
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 mb-10 w-full justify-center lg:justify-start">
-              {stats.map((s, i) => (
-                <React.Fragment key={i}>
-                  <div className="flex flex-col items-center lg:items-start group cursor-default">
-                    <span
-                      className="text-2xl sm:text-3xl font-black leading-none transition-colors duration-200"
-                      style={{ color: 'var(--text-primary)' }}
-                      onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-primary)'}
-                    >
-                      {s.value}
-                    </span>
-                    <span className="text-[10px] font-mono tracking-widest uppercase mt-1" style={{ color: 'var(--text-muted)' }}>
-                      {s.label}
-                    </span>
-                  </div>
-                  {i < stats.length - 1 && (
-                    <div className="w-px h-8" style={{ background: 'var(--border)' }} />
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-3.5 mb-10 w-full sm:w-auto">
-              {/* Primary CTA: Solid accent with inverse text */}
-              <button
-                onClick={() => scrollToSection('projects')}
-                className="group flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold transition-all duration-200 active:scale-[0.98] shadow-md"
-                style={{
-                  border: `1px solid var(--accent)`,
-                  color: isDark ? '#0a192f' : '#ffffff',
-                  background: 'var(--accent)',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.opacity = '0.9';
-                  e.currentTarget.style.boxShadow = '0 0 24px var(--shadow-color)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.opacity = '1';
-                  e.currentTarget.style.boxShadow = '';
-                }}
-              >
-                Explore 14 Projects
-                <FaArrowRight className="text-xs transition-transform duration-200 group-hover:translate-x-1" />
-              </button>
-
-              {/* Secondary CTA: Ghost button */}
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="group flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold transition-all duration-200 active:scale-[0.98]"
-                style={{
-                  border: `1px solid var(--border)`,
-                  color: 'var(--text-primary)',
-                  background: 'var(--bg-card)',
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'var(--border-accent)';
-                  e.currentTarget.style.color = 'var(--accent)';
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'var(--border)';
-                  e.currentTarget.style.color = 'var(--text-primary)';
-                }}
-              >
-                <FaEnvelope className="text-xs opacity-70" />
-                Get In Touch
-              </button>
-            </div>
-
-            {/* Socials */}
-            <div className="flex items-center justify-center lg:justify-start gap-4">
-              <span className="text-[10px] font-mono tracking-[0.2em] uppercase" style={{ color: 'var(--text-muted)' }}>Connect</span>
-              <div className="w-8 h-px" style={{ background: 'var(--border)' }} />
-              {socials.map((s, i) => (
-                <a
-                  key={i}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="group flex items-center justify-center w-10 h-10 rounded-lg transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
-                  style={{
-                    border: `1px solid var(--border)`,
-                    background: 'var(--bg-card)',
-                    color: 'var(--text-muted)',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.color = 'var(--accent)';
-                    e.currentTarget.style.borderColor = 'var(--border-accent)';
-                    e.currentTarget.style.background = 'var(--accent-subtle)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.color = 'var(--text-muted)';
-                    e.currentTarget.style.borderColor = 'var(--border)';
-                    e.currentTarget.style.background = 'var(--bg-card)';
-                  }}
+            {/* CTAs */}
+            <motion.div
+              {...fadeUp(0.28)}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6 w-full sm:w-auto"
+            >
+              <MagneticButton className="w-full sm:w-auto">
+                <button
+                  onClick={() => scrollToSection('contact')}
+                  className="btn-primary w-full sm:w-auto shadow-xl"
                 >
-                  <s.icon className="text-base" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div className="flex-shrink-0 flex flex-col items-center gap-6 order-1 lg:order-2 w-full lg:w-auto">
-
-            <div className="relative">
-              {/* Floating Tech Badges */}
-              {floatingBadges.map((b, i) => (
-                <div
-                  key={i}
-                  className={`absolute ${b.pos} z-30 hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-xl shadow-lg backdrop-blur-md cursor-default`}
-                  style={{
-                    border: `1px solid var(--border)`,
-                    background: 'var(--bg-card)',
-                  }}
+                  Get a Free Consultation
+                  <FaArrowRight className="text-xs" />
+                </button>
+              </MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
+                <button
+                  onClick={() => scrollToSection('projects')}
+                  className="btn-secondary w-full sm:w-auto"
                 >
-                  <b.icon style={{ color: b.color, fontSize: '0.8rem' }} />
-                  <span className="text-[11px] font-mono font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    {b.text}
-                  </span>
-                </div>
-              ))}
+                  View My Work
+                </button>
+              </MagneticButton>
+            </motion.div>
 
-              {/* Corner frame decoration */}
-              <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 rounded-tl-lg" style={{ borderColor: 'var(--accent)', opacity: 0.6 }} />
-              <div className="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 rounded-br-lg" style={{ borderColor: 'var(--accent)', opacity: 0.6 }} />
-
-              {/* Photo */}
-              <div
-                className="relative w-[68vw] max-w-[240px] aspect-[4/5] sm:w-64 sm:h-72 lg:w-72 lg:h-80 rounded-2xl overflow-hidden mx-auto group shadow-xl"
-                style={{
-                  border: `1px solid var(--border)`,
-                }}
-              >
-                <img
-                  src={profileImg}
-                  alt="Asad Kamal"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700 ease-out"
-                />
-              </div>
-
-              {/* Location badge */}
-              <div
-                className="absolute -bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-4 py-1.5 rounded-full shadow-xl whitespace-nowrap"
-                style={{ background: 'var(--bg-card)', border: `1px solid var(--border)` }}
-              >
-                <FaMapMarkerAlt style={{ color: 'var(--accent)', fontSize: '0.75rem' }} />
-                <span className="font-mono text-[11px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                  Islamabad, PK
-                </span>
-              </div>
-            </div>
-
-            {/* Terminal Snippet Box */}
-            <div
-              className="w-full max-w-xs mt-4 rounded-xl overflow-hidden shadow-lg"
+            {/* Quick project idea widget */}
+            <motion.div
+              {...fadeUp(0.34)}
+              className="w-full max-w-xl min-w-0 rounded-2xl border mb-6 overflow-hidden"
               style={{
-                background: isDark ? '#0d1117' : 'var(--bg-surface)',
-                border: `1px solid var(--border)`,
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border)',
+                boxShadow: 'var(--shadow-card)',
               }}
             >
-              {/* Title bar */}
+              {/* Widget header bar */}
               <div
-                className="flex items-center justify-between px-4 py-2.5"
-                style={{
-                  background: isDark ? '#010409' : '#e8ecf0',
-                  borderBottom: `1px solid var(--border)`,
-                }}
+                className="flex items-center justify-between px-4 py-2.5 border-b"
+                style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
               >
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                  <span className="ml-2 font-mono text-[10px] tracking-wider flex items-center gap-1" style={{ color: 'var(--text-muted)' }}>
-                    <FaTerminal style={{ fontSize: '0.5625rem' }} /> developer.config.js
+                <div className="flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full" style={{ background: '#ff5f57' }} />
+                  <span className="w-2 h-2 rounded-full" style={{ background: '#febc2e' }} />
+                  <span className="w-2 h-2 rounded-full" style={{ background: '#28c840' }} />
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-widest" style={{ color: 'var(--text-faint)' }}>
+                  quick-project-idea.js
+                </span>
+                {selectedNeed && (
+                  <button
+                    onClick={() => scrollToSection('contact')}
+                    className="font-mono text-[10px] font-bold flex items-center gap-1 hover:underline"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    Pre-filled ↓
+                  </button>
+                )}
+              </div>
+
+              <div className="px-4 py-4">
+                <p className="font-mono text-[11px] mb-3" style={{ color: 'var(--text-muted)' }}>
+                  <span style={{ color: 'var(--accent)' }}>// </span>What do you need?
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {siteConfig.projectIdeaOptions.map((opt) => {
+                    const active = selectedNeed === opt.id;
+                    return (
+                      <motion.button
+                        key={opt.id}
+                        whileTap={{ scale: 0.94 }}
+                        whileHover={{ y: -2 }}
+                        onClick={() => onSelectNeed?.(opt.id)}
+                        className="px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold border transition-all"
+                        style={{
+                          background: active ? 'var(--accent)' : 'var(--bg-surface)',
+                          color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                          borderColor: active ? 'var(--accent)' : 'var(--border)',
+                          boxShadow: active ? '0 4px 12px var(--shadow-color)' : 'none',
+                        }}
+                      >
+                        {opt.label}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+                {selectedNeed && (
+                  <p className="mt-3 text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                    <span style={{ color: 'var(--accent)' }}>→ </span>
+                    {siteConfig.projectIdeaOptions.find((o) => o.id === selectedNeed)?.hint}{' '}
+                    <button
+                      onClick={() => scrollToSection('contact')}
+                      className="ml-1 underline font-bold"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      Continue →
+                    </button>
+                  </p>
+                )}
+              </div>
+            </motion.div>
+
+            {/* Socials + Stats row */}
+            <motion.div {...fadeUp(0.4)} className="flex flex-wrap items-center gap-3.5 sm:gap-5 w-full">
+              <div className="flex items-center gap-2">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="w-9 h-9 rounded-xl border flex items-center justify-center transition-all hover:-translate-y-1 hover:scale-110"
+                    style={{
+                      borderColor: 'var(--border)',
+                      background: 'var(--bg-card)',
+                      color: 'var(--text-muted)',
+                      boxShadow: '0 2px 8px var(--accent-glow)',
+                    }}
+                  >
+                    <s.icon className="text-sm" />
+                  </a>
+                ))}
+              </div>
+
+              <div className="h-6 w-px hidden sm:block" style={{ background: 'var(--border)' }} />
+
+              {/* Stat chips */}
+              <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                {STATS.map((st) => (
+                  <div
+                    key={st.label}
+                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border"
+                    style={{
+                      background: 'var(--accent-subtle)',
+                      borderColor: 'var(--border-accent)',
+                    }}
+                  >
+                    <st.icon className="text-[10px] flex-shrink-0" style={{ color: 'var(--accent)' }} />
+                    <span className="font-mono text-[11px] font-black" style={{ color: 'var(--text-primary)' }}>
+                      {st.value}
+                    </span>
+                    <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                      {st.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* ═══════════════════════════════════════════════
+              RIGHT — 3D profile card + code card
+          ═══════════════════════════════════════════════ */}
+          <motion.div
+            {...fadeUp(0.1)}
+            className="lg:col-span-5 min-w-0 relative flex flex-col items-center lg:items-end gap-5 w-full"
+          >
+            {/* Ambient halo behind card */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-8 rounded-full blur-3xl opacity-50"
+              style={{
+                background: 'radial-gradient(circle, var(--accent-glow) 0%, var(--mesh-2) 50%, transparent 72%)',
+              }}
+            />
+
+            {/* ── 3D Profile Card ── */}
+            <TiltCard
+              maxTilt={12}
+              className="relative w-full max-w-[420px] rounded-3xl border overflow-hidden"
+              style={{
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border-accent)',
+                boxShadow: '0 28px 60px -16px var(--shadow-color), var(--shadow-glow)',
+              }}
+            >
+              {/* Card top gradient strip */}
+              <div
+                className="absolute top-0 left-0 right-0 h-1"
+                style={{
+                  background: 'linear-gradient(90deg, var(--accent), var(--accent-2))',
+                }}
+              />
+
+              <div className="p-5 sm:p-6 pt-6">
+                {/* Card meta row */}
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-mono text-[10px] uppercase tracking-wider font-bold"
+                    style={{
+                      background: 'var(--accent-subtle)',
+                      borderColor: 'var(--border-accent)',
+                      color: 'var(--accent)',
+                    }}
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
+                    Available Now
+                  </span>
+                  <span
+                    className="font-mono text-[10px] px-2.5 py-1 rounded-full border"
+                    style={{
+                      borderColor: 'var(--border)',
+                      background: 'var(--bg-surface)',
+                      color: 'var(--text-muted)',
+                    }}
+                  >
+                    2+ Yrs · 15 Projects
+                  </span>
+                </div>
+
+                {/* Layered profile photo frame */}
+                <div className="relative mx-auto w-44 h-44 sm:w-52 sm:h-52 mb-5">
+                  {/* Back layer */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-3xl rotate-6 border"
+                    style={{ borderColor: 'var(--accent)', background: 'var(--accent-subtle)', opacity: 0.55 }}
+                  />
+                  {/* Mid layer */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-3xl -rotate-3 border"
+                    style={{ borderColor: 'var(--border-accent)', background: 'var(--bg-surface)', opacity: 0.75 }}
+                  />
+                  {/* Photo */}
+                  <img
+                    src={profileImg}
+                    alt={siteConfig.owner.fullName}
+                    className="relative z-10 w-full h-full rounded-3xl object-cover object-top border-2 shadow-2xl"
+                    style={{ borderColor: 'var(--accent)' }}
+                  />
+                  {/* Corner badge */}
+                  <div
+                    className="absolute z-20 -bottom-2 -right-2 px-2.5 py-1 rounded-xl border font-mono text-[9px] font-black uppercase tracking-wide"
+                    style={{
+                      background: 'var(--accent)',
+                      color: 'var(--text-on-accent)',
+                      border: '2px solid var(--bg-card)',
+                      boxShadow: '0 4px 12px var(--shadow-color)',
+                    }}
+                  >
+                    MERN·AI
+                  </div>
+                </div>
+
+                {/* Identity footer */}
+                <div
+                  className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    borderColor: 'var(--border)',
+                  }}
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-bold truncate" style={{ color: 'var(--text-primary)' }}>
+                      {siteConfig.owner.fullName}
+                    </p>
+                    <p className="text-[11px] font-mono truncate" style={{ color: 'var(--accent)' }}>
+                      {siteConfig.owner.roleTitle}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1 flex-shrink-0">
+                    {socials.map((s) => (
+                      <a
+                        key={s.label}
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={s.label}
+                        className="w-7 h-7 rounded-lg border flex items-center justify-center transition-all hover:scale-110"
+                        style={{
+                          borderColor: 'var(--border)',
+                          background: 'var(--bg-card)',
+                          color: 'var(--text-muted)',
+                        }}
+                      >
+                        <s.icon className="text-[11px]" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </TiltCard>
+
+            {/* ── Code identity card ── */}
+            <TiltCard
+              maxTilt={6}
+              className="w-full max-w-[420px] rounded-2xl border overflow-hidden"
+              style={{
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border)',
+                boxShadow: 'var(--shadow-card)',
+              }}
+            >
+              {/* Chrome bar */}
+              <div
+                className="flex items-center justify-between px-4 py-2.5 border-b"
+                style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+              >
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ff5f57' }} />
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#febc2e' }} />
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#28c840' }} />
+                  </div>
+                  <span className="font-mono text-[10px] ml-1 flex items-center gap-1" style={{ color: 'var(--text-muted)' }}>
+                    <FaTerminal className="text-[9px]" style={{ color: 'var(--accent)' }} />
+                    developer.config.js
                   </span>
                 </div>
                 <button
                   onClick={handleCopyConfig}
-                  className="text-xs transition-colors"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'var(--text-muted)'}
+                  aria-label="Copy config"
+                  className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded border transition-all hover:scale-105"
+                  style={{
+                    color: 'var(--accent)',
+                    borderColor: 'var(--border-accent)',
+                    background: 'var(--accent-subtle)',
+                  }}
                 >
-                  {copied ? <FaCheck style={{ color: '#34d399' }} /> : <FaCopy />}
+                  {copied ? <FaCheck className="text-[9px]" /> : <FaCopy className="text-[9px]" />}
+                  {copied ? 'Copied!' : 'Copy'}
                 </button>
               </div>
 
-              {/* Code text */}
-              <div className="px-4 py-4 font-mono text-[11px] leading-[1.95]">
-                <span style={{ color: isDark ? '#a78bfa' : '#6d28d9' }}>const</span>{' '}
-                <span style={{ color: 'var(--accent)' }} className="font-semibold">developer</span>{' '}
-                <span style={{ color: 'var(--text-muted)' }}>=</span>{' '}
-                <span style={{ color: 'var(--text-muted)' }}>&#123;</span>
-                <br />
-                <span className="pl-3.5" style={{ color: 'var(--text-muted)' }}>name:</span>{' '}
-                <span style={{ color: isDark ? '#34d399' : '#047857' }}>"Asad Kamal Shah"</span>
-                <span style={{ color: 'var(--text-muted)' }}>,</span>
-                <br />
-                <span className="pl-3.5" style={{ color: 'var(--text-muted)' }}>stack:</span>{' '}
-                <span style={{ color: isDark ? '#fb923c' : '#c2410c' }}>"React.js · Node.js · MySQL"</span>
-                <span style={{ color: 'var(--text-muted)' }}>,</span>
-                <br />
-                <span className="pl-3.5" style={{ color: 'var(--text-muted)' }}>role:</span>{' '}
-                <span style={{ color: 'var(--accent)' }}>"Full-Stack Dev"</span>
-                <span style={{ color: 'var(--text-muted)' }}>,</span>
-                <br />
-                <span className="pl-3.5" style={{ color: 'var(--text-muted)' }}>hired:</span>{' '}
-                <span style={{ color: isDark ? '#34d399' : '#047857' }}>"full-time after 3 months"</span>
-                <span style={{ color: 'var(--text-muted)' }}>,</span>
-                <br />
-                <span style={{ color: 'var(--text-muted)' }}>&#125;;</span>
+              {/* Code body */}
+              <div
+                className="px-4 py-3.5 font-mono text-[11px] sm:text-[11.5px] leading-relaxed overflow-x-auto"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                <div className="whitespace-nowrap">
+                  <span style={{ color: 'var(--text-faint)' }}>1  </span>
+                  <span style={{ color: 'var(--accent)' }}>const</span>{' '}
+                  <span style={{ color: 'var(--text-primary)' }}>builder</span>{' '}
+                  <span style={{ color: 'var(--text-muted)' }}>=</span>{' '}
+                  <span style={{ color: 'var(--text-secondary)' }}>{'{'}</span>
+                </div>
+                <div className="whitespace-nowrap">
+                  <span style={{ color: 'var(--text-faint)' }}>2  </span>
+                  {'  '}<span style={{ color: 'var(--accent-2)' }}>name</span>
+                  <span style={{ color: 'var(--text-muted)' }}>:</span>{' '}
+                  <span style={{ color: 'var(--accent)' }}>&quot;{siteConfig.owner.shortName} Shah&quot;</span>,
+                </div>
+                <div className="whitespace-nowrap">
+                  <span style={{ color: 'var(--text-faint)' }}>3  </span>
+                  {'  '}<span style={{ color: 'var(--accent-2)' }}>role</span>
+                  <span style={{ color: 'var(--text-muted)' }}>:</span>{' '}
+                  <span style={{ color: 'var(--accent)' }}>&quot;{siteConfig.owner.roleTitle}&quot;</span>,
+                </div>
+                <div className="whitespace-nowrap">
+                  <span style={{ color: 'var(--text-faint)' }}>4  </span>
+                  {'  '}<span style={{ color: 'var(--accent-2)' }}>stack</span>
+                  <span style={{ color: 'var(--text-muted)' }}>:</span>{' '}
+                  <span style={{ color: 'var(--accent)' }}>&quot;React · Node · MySQL · AI&quot;</span>
+                </div>
+                <div className="whitespace-nowrap">
+                  <span style={{ color: 'var(--text-faint)' }}>5  </span>
+                  <span style={{ color: 'var(--text-secondary)' }}>{'};'}</span>
+                </div>
               </div>
-            </div>
-
-          </div>
+            </TiltCard>
+          </motion.div>
         </div>
       </div>
 
-      {/* Bottom divider */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-px"
-        style={{
-          background: `linear-gradient(to right, transparent, var(--border-accent), transparent)`,
-        }}
-      />
+      {/* ── Scroll hint ── */}
+      <button
+        onClick={() => scrollToSection('about')}
+        aria-label="Scroll to explore"
+        className="mt-12 mx-auto flex flex-col items-center gap-2 group"
+      >
+        <span
+          className="font-mono text-[10px] uppercase tracking-[0.22em] group-hover:opacity-80 transition-opacity"
+          style={{ color: 'var(--text-faint)' }}
+        >
+          Scroll to explore
+        </span>
+        <div
+          className="w-[1.5px] h-10 overflow-hidden relative rounded-full"
+          style={{ background: 'var(--border-muted)' }}
+        >
+          <motion.div
+            className="w-full h-1/2 rounded-full"
+            style={{ background: 'linear-gradient(to bottom, transparent, var(--accent))' }}
+            animate={{ y: ['-100%', '200%'] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        </div>
+      </button>
     </section>
   );
 };

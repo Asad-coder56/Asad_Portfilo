@@ -1,420 +1,454 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import emailjs from '@emailjs/browser';
 import {
   FaEnvelope, FaPhone, FaMapMarkerAlt,
-  FaGithub, FaLinkedin,
-  FaCheckCircle, FaPaperPlane,
-  FaUser, FaCode,
+  FaGithub, FaLinkedin, FaWhatsapp,
+  FaCheckCircle, FaPaperPlane, FaUser, FaExclamationCircle,
 } from 'react-icons/fa';
+import { siteConfig } from '../config/siteConfig.js';
+import { MagneticButton } from './InteractiveEffects.jsx';
 
-/* ── Motion Variants ──────────────────────────────── */
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-  }
-};
+const NEED_OPTIONS = [...siteConfig.projectIdeaOptions.map((o) => o.id), 'Other'];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 100, damping: 15 } }
-};
-
-const slideRight = {
-  hidden: { opacity: 0, x: -30 },
-  show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 100, damping: 20 } }
-};
-
-const slideLeft = {
-  hidden: { opacity: 0, x: 30 },
-  show: { opacity: 1, x: 0, transition: { type: 'spring', stiffness: 100, damping: 20 } }
-};
-
-/* ── Component ───────────────────────────────────── */
-const Contact = ({ setActiveSection, isStandalone = false }) => {
+const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', onSelectNeed }) => {
   const sectionRef = useRef(null);
-  const observerRef = useRef(null);
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    need: selectedNeed || 'Website',
+    message: '',
+  });
+  const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ sending: false, success: false, message: '' });
-  const [visible, setVisible] = useState(false);
-  const [isDark, setIsDark] = useState(false);
 
-  /* Detect dark mode */
   useEffect(() => {
-    const check = () => setIsDark(document.documentElement.classList.contains('dark'));
-    check();
-    const obs = new MutationObserver(check);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    return () => obs.disconnect();
-  }, []);
-
-  /* Intersection observer */
-  useEffect(() => {
-    if (!observerRef.current) {
-      observerRef.current = new IntersectionObserver(
-        ([e]) => { setVisible(e.isIntersecting); if (e.isIntersecting && setActiveSection) setActiveSection('contact'); },
-        { threshold: 0.08 }
-      );
+    if (selectedNeed) {
+      setFormData((prev) => ({ ...prev, need: selectedNeed }));
     }
+  }, [selectedNeed]);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && setActiveSection) setActiveSection('contact');
+      },
+      { threshold: 0.08 }
+    );
     const el = sectionRef.current;
-    if (el) observerRef.current.observe(el);
-    return () => { if (el) observerRef.current?.unobserve(el); };
+    if (el) obs.observe(el);
+    return () => {
+      if (el) obs.unobserve(el);
+    };
   }, [setActiveSection]);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const validateField = (name, value) => {
+    if (name === 'name') {
+      if (!value.trim() || value.trim().length < 2) return 'Please enter your name.';
+    }
+    if (name === 'email') {
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+      if (!ok) return 'Enter a valid email address.';
+    }
+    if (name === 'message') {
+      if (!value.trim() || value.trim().length < 10) return 'Tell me a bit more (at least 10 characters).';
+    }
+    return '';
+  };
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+    }
+  };
+
+  const handleBlur = (e) => {
+    const { name, value } = e.target;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
+  };
+
+  const handlePickNeed = (opt) => {
+    setFormData((prev) => ({ ...prev, need: opt }));
+    onSelectNeed?.(opt);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const nextErrors = {
+      name: validateField('name', formData.name),
+      email: validateField('email', formData.email),
+      message: validateField('message', formData.message),
+    };
+    setErrors(nextErrors);
+
+    if (nextErrors.name || nextErrors.email || nextErrors.message) return;
+
     setStatus({ sending: true, success: false, message: '' });
 
-    const whatsappNumber = '923051958933';
+    const { serviceId, templateId, publicKey } = siteConfig.emailjs || {};
+
+    if (serviceId && templateId && publicKey) {
+      try {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          {
+            from_name: formData.name,
+            from_email: formData.email,
+            project_need: formData.need,
+            message: formData.message,
+          },
+          publicKey
+        );
+        setStatus({
+          sending: false,
+          success: true,
+          message: 'Message sent! Thanks for reaching out — I got your brief.',
+        });
+        setFormData({ name: '', email: '', need: selectedNeed || 'Website', message: '' });
+        return;
+      } catch {
+        // Fall through to WhatsApp handoff on EmailJS network failure
+      }
+    }
+
     const text =
-      `*New Portfolio Message*%0A` +
+      `*New Project Brief*%0A` +
       `*Name:* ${encodeURIComponent(formData.name)}%0A` +
       `*Email:* ${encodeURIComponent(formData.email)}%0A` +
-      `*Subject:* ${encodeURIComponent(formData.subject)}%0A%0A` +
-      `*Message:*%0A${encodeURIComponent(formData.message)}`;
+      `*What I need:* ${encodeURIComponent(formData.need)}%0A%0A` +
+      `*Details:*%0A${encodeURIComponent(formData.message)}`;
 
-    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${text}`;
+    const whatsappUrl = `${siteConfig.contact.whatsappUrl}?text=${text}`;
 
     setTimeout(() => {
       window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-      setStatus({ sending: false, success: true, message: "Redirecting to WhatsApp..." });
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setStatus({ sending: false, success: false, message: '' }), 4000);
-    }, 800);
+      setStatus({
+        sending: false,
+        success: true,
+        message: 'Brief ready! Opening WhatsApp with your details pre-filled.',
+      });
+      setFormData({ name: '', email: '', need: selectedNeed || 'Website', message: '' });
+    }, 550);
   };
 
-
   const contactItems = [
-    { icon: FaEnvelope, label: 'Email', value: 'kamalasad57@gmail.com', href: 'mailto:kamalasad57@gmail.com' },
-    { icon: FaPhone, label: 'Phone', value: '+92 305 1958933', href: 'tel:+923051958933' },
-    { icon: FaMapMarkerAlt, label: 'Location', value: 'Islamabad, Pakistan', href: null },
+    { icon: FaWhatsapp, label: 'WhatsApp', value: '+92 305 1958933', href: siteConfig.contact.whatsappUrl },
+    { icon: FaEnvelope, label: 'Email', value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+    { icon: FaPhone, label: 'Phone', value: siteConfig.contact.phone, href: siteConfig.contact.phoneHref },
+    { icon: FaMapMarkerAlt, label: 'Location', value: siteConfig.contact.location, href: null },
   ];
 
   const socials = [
-    { icon: FaGithub, href: 'https://github.com/Asad-coder56', label: 'GitHub' },
-    { icon: FaLinkedin, href: 'https://www.linkedin.com/in/muhammad-asad-kamal-shah-076053318', label: 'LinkedIn' },
-    { icon: FaEnvelope, href: 'mailto:kamalasad57@gmail.com', label: 'Email' },
+    { icon: FaGithub, href: siteConfig.socials.github, label: 'GitHub' },
+    { icon: FaLinkedin, href: siteConfig.socials.linkedin, label: 'LinkedIn' },
+    { icon: FaEnvelope, href: siteConfig.socials.email, label: 'Email' },
   ];
-
-  const inputStyle = {
-    background: 'var(--bg-base)',
-    border: `1px solid var(--border)`,
-    color: 'var(--text-primary)',
-  };
 
   return (
     <section
       id="contact"
       ref={sectionRef}
-      className={`relative py-24 overflow-hidden transition-colors duration-500 ${isStandalone ? 'pt-36' : ''}`}
+      className={`relative py-16 sm:py-20 lg:py-24 overflow-hidden transition-colors duration-500 ${isStandalone ? 'pt-28 sm:pt-32' : ''}`}
       style={{
+        background: 'var(--bg-base)',
         scrollMarginTop: '4rem',
-        borderTop: `1px solid ${isDark ? 'rgba(100,255,218,0.08)' : 'rgba(208,215,222,0.80)'}`,
       }}
     >
-      {/* Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 grid-pattern" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
-
-        {/* ── Header ── */}
-        <motion.div
-          initial="hidden"
-          animate={visible ? 'show' : 'hidden'}
-          variants={fadeUp}
-          className="mb-14"
-        >
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Header */}
+        <div className="mb-12">
           <div
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-semibold"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-semibold border"
             style={{
-              border: `1px solid var(--border-accent)`,
+              borderColor: 'var(--border-accent)',
               background: 'var(--accent-subtle)',
               color: 'var(--accent)',
             }}
           >
             <FaEnvelope className="text-xs" />
-            Contact
+            Get a Free Consultation
           </div>
-          <h2 className="text-[clamp(2rem,5vw,3.2rem)] font-black leading-tight tracking-tight" style={{ color: 'var(--text-primary)' }}>
-            Let's Build Something{' '}
+          <h2 className="font-display text-[clamp(2rem,4.8vw,3.3rem)] font-black leading-tight tracking-tight" style={{ color: 'var(--text-primary)' }}>
+            Let&apos;s Build Something{' '}
             <span
               style={{
-                color: 'var(--accent)',
+                background: 'linear-gradient(120deg, var(--accent), var(--accent-2))',
+                WebkitBackgroundClip: 'text',
+                WebkitTextFillColor: 'transparent',
+                backgroundClip: 'text',
               }}
             >
-              Together.
+              Memorable.
             </span>
           </h2>
-          <p className="mt-2 max-w-lg text-[15px] leading-relaxed font-light" style={{ color: 'var(--text-muted)' }}>
-            Have a project in mind, a job opportunity, or just want to say hi? Drop me a message.
+          <p className="mt-2 max-w-lg text-[15px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+            Share what you&apos;re planning — quick scope, honest feedback, zero pressure.
           </p>
-        </motion.div>
+        </div>
 
-        {/* ── Split Grid ── */}
-        <div className="grid lg:grid-cols-5 gap-6 items-start">
-
-          {/* ── LEFT: Info Panel ── */}
-          <motion.div
-            initial="hidden"
-            animate={visible ? 'show' : 'hidden'}
-            variants={staggerContainer}
-            className="lg:col-span-2 flex flex-col gap-4"
-          >
-            {/* Contact cards */}
-            {contactItems.map(({ icon: Icon, label, value, href }) => (
-              <motion.div
-                key={label}
-                variants={slideRight}
-                className="group flex items-center gap-4 p-4 rounded-xl border transition-all duration-300 shadow-sm"
-                style={{
-                  background: 'var(--bg-card)',
-                  borderColor: 'var(--border)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border-accent)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-glow)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--border)';
-                  e.currentTarget.style.boxShadow = '';
-                }}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT: Direct Channels */}
+          <div className="lg:col-span-5 min-w-0 flex flex-col gap-3.5">
+            {contactItems.map((item) => (
+              <div
+                key={item.label}
+                className="flex items-center gap-4 p-4 rounded-2xl border shadow-sm transition-all hover:-translate-y-0.5"
+                style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
               >
-                {/* Icon */}
                 <div
-                  className="w-10 h-10 rounded-lg flex-shrink-0 flex items-center justify-center transition-all duration-300"
-                  style={{ background: 'var(--accent-subtle)', border: `1px solid var(--border-accent)` }}
+                  className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center border"
+                  style={{ background: 'var(--accent-subtle)', borderColor: 'var(--border-accent)' }}
                 >
-                  <Icon className="text-sm" style={{ color: 'var(--accent)' }} />
+                  <item.icon className="text-sm" style={{ color: 'var(--accent)' }} />
                 </div>
-                <div>
-                  <p className="text-[10px] font-mono tracking-widest uppercase mb-0.5" style={{ color: 'var(--text-muted)' }}>{label}</p>
-                  {href ? (
+                <div className="min-w-0">
+                  <p className="text-[10px] font-mono tracking-widest uppercase mb-0.5" style={{ color: 'var(--text-muted)' }}>
+                    {item.label}
+                  </p>
+                  {item.href ? (
                     <a
-                      href={href}
-                      className="text-[13px] font-medium transition-colors duration-200"
-                      style={{ color: 'var(--text-secondary)' }}
-                      onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text-secondary)'}
+                      href={item.href}
+                      target={item.href.startsWith('http') ? '_blank' : undefined}
+                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      className="text-sm font-semibold hover:underline truncate block"
+                      style={{ color: 'var(--text-primary)' }}
                     >
-                      {value}
+                      {item.value}
                     </a>
                   ) : (
-                    <span className="text-[13px] font-medium" style={{ color: 'var(--text-secondary)' }}>{value}</span>
+                    <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{item.value}</span>
                   )}
                 </div>
-              </motion.div>
+              </div>
             ))}
 
-            {/* Social links */}
-            <motion.div
-              variants={slideRight}
-              className="p-5 rounded-xl border mt-2"
-              style={{
-                background: 'var(--bg-card)',
-                borderColor: 'var(--border)',
-              }}
-            >
-              <p className="text-[10px] font-mono tracking-[0.15em] uppercase mb-4" style={{ color: 'var(--text-muted)' }}>Find me online</p>
+            {/* Social Links */}
+            <div className="p-5 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+              <p className="text-[10px] font-mono tracking-[0.15em] uppercase mb-3.5" style={{ color: 'var(--text-muted)' }}>
+                Connect Directly
+              </p>
               <div className="flex gap-2.5">
-                {socials.map(({ icon: Icon, href, label }) => (
+                {socials.map((s) => (
                   <a
-                    key={label}
-                    href={href}
+                    key={s.label}
+                    href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={label}
-                    className="w-10 h-10 flex items-center justify-center rounded-lg border transition-all duration-200 hover:-translate-y-0.5"
-                    style={{
-                      borderColor: 'var(--border)',
-                      color: 'var(--text-muted)',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.borderColor = 'var(--border-accent)';
-                      e.currentTarget.style.color = 'var(--accent)';
-                      e.currentTarget.style.background = 'var(--accent-subtle)';
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.borderColor = 'var(--border)';
-                      e.currentTarget.style.color = 'var(--text-muted)';
-                      e.currentTarget.style.background = '';
-                    }}
+                    aria-label={s.label}
+                    className="w-10 h-10 flex items-center justify-center rounded-xl border transition-transform hover:-translate-y-0.5"
+                    style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
                   >
-                    <Icon className="text-sm" />
+                    <s.icon className="text-sm" />
                   </a>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            {/* Availability card */}
-            <motion.div
-              variants={slideRight}
-              className="p-5 rounded-xl border mt-2"
-              style={{
-                borderColor: isDark ? 'rgba(52,211,153,0.35)' : 'rgba(16,185,129,0.35)',
-                background: isDark ? 'rgba(52,211,153,0.08)' : 'rgba(16,185,129,0.08)',
-              }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span
-                  className="text-[11px] font-mono tracking-widest uppercase font-semibold"
-                  style={{ color: isDark ? '#34d399' : '#047857' }}
-                >
-                  Available for work
-                </span>
+            {/* Config-driven Response Time Notice (Hidden automatically if empty) */}
+            {siteConfig.responseTimeText && siteConfig.responseTimeText.trim() !== '' && (
+              <div
+                className="p-5 rounded-2xl border"
+                style={{
+                  borderColor: 'var(--border-accent)',
+                  background: 'var(--accent-subtle)',
+                }}
+              >
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: 'var(--accent)' }} />
+                  <span className="text-[11px] font-mono uppercase tracking-widest font-bold" style={{ color: 'var(--accent)' }}>
+                    Response Time
+                  </span>
+                </div>
+                <p className="text-sm" style={{ color: 'var(--text-primary)' }}>
+                  {siteConfig.responseTimeText}
+                </p>
               </div>
-              <p className="text-[13px] font-light leading-relaxed" style={{ color: 'var(--text-muted)' }}>
-                Currently open to full-time roles and freelance projects.
-              </p>
-            </motion.div>
-          </motion.div>
+            )}
+          </div>
 
-          {/* ── RIGHT: Form ── */}
-          <motion.div
-            initial="hidden"
-            animate={visible ? 'show' : 'hidden'}
-            variants={slideLeft}
-            className="lg:col-span-3"
-          >
+          {/* RIGHT: Short High-Converting Form */}
+          <div className="lg:col-span-7 min-w-0">
             <form
               onSubmit={handleSubmit}
-              className="p-7 sm:p-8 rounded-xl border shadow-sm h-full"
-              style={{
-                background: 'var(--bg-card)',
-                borderColor: 'var(--border)',
-              }}
+              noValidate
+              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border shadow-sm"
+              style={{ background: 'var(--bg-card)', borderColor: 'var(--border-accent)' }}
             >
-              {/* Form title row */}
-              <div className="flex items-center gap-3 mb-7 pb-5 border-b" style={{ borderColor: 'var(--border)' }}>
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center"
-                  style={{ background: 'var(--accent-subtle)', border: `1px solid var(--border-accent)` }}
-                >
-                  <FaCode className="text-sm" style={{ color: 'var(--accent)' }} />
-                </div>
-                <div>
-                  <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>Send a message</p>
-                  <p className="text-[11px] font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>I usually respond within 24 hours</p>
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px]"
+                style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
+              />
+              <div className="mb-6 pb-4 border-b" style={{ borderColor: 'var(--border)' }}>
+                <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>
+                  Start Your Project Brief
+                </h3>
+                <p className="text-xs font-mono mt-1" style={{ color: 'var(--text-muted)' }}>
+                  4 quick fields — takes under 60 seconds.
+                </p>
+              </div>
+
+              {/* What you need chips */}
+              <div className="mb-5">
+                <label className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2.5" style={{ color: 'var(--text-muted)' }}>
+                  What you need
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  {NEED_OPTIONS.map((opt) => {
+                    const active = formData.need === opt;
+                    return (
+                      <button
+                        type="button"
+                        key={opt}
+                        onClick={() => handlePickNeed(opt)}
+                        className="px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border transition-all"
+                        style={{
+                          background: active ? 'var(--accent)' : 'var(--bg-surface)',
+                          color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                          borderColor: active ? 'var(--accent)' : 'var(--border)',
+                        }}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Name + Email row */}
+              {/* Name + Email */}
               <div className="grid sm:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
-                    <FaUser className="inline text-[9px] mr-1 opacity-60" />Your Name
+                  <label htmlFor="contact-name" className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
+                    <FaUser className="inline text-[9px] mr-1 opacity-70" /> Name
                   </label>
                   <input
+                    id="contact-name"
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    required
-                    placeholder="John Doe"
-                    className="w-full px-4 py-3 rounded-lg text-xs font-mono transition-all outline-none"
-                    style={inputStyle}
+                    onBlur={handleBlur}
+                    placeholder="Your name"
+                    className="w-full px-4 py-3 rounded-xl text-xs font-mono border outline-none transition-colors"
+                    style={{
+                      background: 'var(--bg-surface)',
+                      borderColor: errors.name ? '#ef4444' : 'var(--border)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
+                  {errors.name && (
+                    <p className="mt-1.5 text-[11px] font-mono text-red-500 flex items-center gap-1">
+                      <FaExclamationCircle /> {errors.name}
+                    </p>
+                  )}
                 </div>
+
                 <div>
-                  <label className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
-                    <FaEnvelope className="inline text-[9px] mr-1 opacity-60" />Your Email
+                  <label htmlFor="contact-email" className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
+                    <FaEnvelope className="inline text-[9px] mr-1 opacity-70" /> Email
                   </label>
                   <input
+                    id="contact-email"
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    required
-                    placeholder="john@example.com"
-                    className="w-full px-4 py-3 rounded-lg text-xs font-mono transition-all outline-none"
-                    style={inputStyle}
+                    onBlur={handleBlur}
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 rounded-xl text-xs font-mono border outline-none transition-colors"
+                    style={{
+                      background: 'var(--bg-surface)',
+                      borderColor: errors.email ? '#ef4444' : 'var(--border)',
+                      color: 'var(--text-primary)',
+                    }}
                   />
+                  {errors.email && (
+                    <p className="mt-1.5 text-[11px] font-mono text-red-500 flex items-center gap-1">
+                      <FaExclamationCircle /> {errors.email}
+                    </p>
+                  )}
                 </div>
-              </div>
-
-              {/* Subject */}
-              <div className="mb-4">
-                <label className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
-                  Subject
-                </label>
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  placeholder="Project Inquiry / Job Opportunity"
-                  className="w-full px-4 py-3 rounded-lg text-xs font-mono transition-all outline-none"
-                  style={inputStyle}
-                />
               </div>
 
               {/* Message */}
               <div className="mb-6">
-                <label className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
+                <label htmlFor="contact-message" className="block text-[11px] font-mono tracking-[0.12em] uppercase mb-2" style={{ color: 'var(--text-muted)' }}>
                   Message
                 </label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  required
-                  rows={5}
-                  placeholder="Hi Asad, I'd like to discuss a project..."
-                  className="w-full px-4 py-3 rounded-lg text-xs font-mono transition-all outline-none resize-none"
-                  style={inputStyle}
+                  onBlur={handleBlur}
+                  rows={4}
+                  placeholder={`Tell me about your ${formData.need.toLowerCase()} idea, goals, or timeline...`}
+                  className="w-full px-4 py-3 rounded-xl text-xs font-mono border outline-none resize-none transition-colors"
+                  style={{
+                    background: 'var(--bg-surface)',
+                    borderColor: errors.message ? '#ef4444' : 'var(--border)',
+                    color: 'var(--text-primary)',
+                  }}
                 />
+                {errors.message && (
+                  <p className="mt-1.5 text-[11px] font-mono text-red-500 flex items-center gap-1">
+                    <FaExclamationCircle /> {errors.message}
+                  </p>
+                )}
               </div>
 
-              {/* Status Banner */}
+              {/* Success Animation Banner */}
               <AnimatePresence>
-                {status.message && (
+                {status.success && (
                   <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.94, y: -8 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mb-5 p-4 rounded-lg flex items-center gap-3 text-xs font-mono border"
+                    className="mb-5 p-4 rounded-xl border flex items-center gap-3 text-xs font-mono"
                     style={{
-                      borderColor: status.success ? 'rgba(52,211,153,0.40)' : 'rgba(239,68,68,0.40)',
-                      background: status.success ? 'rgba(52,211,153,0.10)' : 'rgba(239,68,68,0.10)',
-                      color: status.success ? (isDark ? '#34d399' : '#047857') : '#ef4444',
+                      borderColor: 'var(--border-accent)',
+                      background: 'var(--accent-subtle)',
+                      color: 'var(--accent)',
                     }}
                   >
-                    <FaCheckCircle className="text-sm flex-shrink-0" />
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 300, damping: 14 }}
+                    >
+                      <FaCheckCircle className="text-lg flex-shrink-0" />
+                    </motion.span>
                     <span>{status.message}</span>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              {/* Submit button */}
-              <button
-                type="submit"
-                disabled={status.sending}
-                className="w-full flex items-center justify-center gap-2 px-7 py-3.5 rounded-lg text-xs font-mono uppercase tracking-wider font-semibold transition-all duration-200 shadow-md active:scale-[0.98]"
-                style={{
-                  background: 'var(--accent)',
-                  color: isDark ? '#0a192f' : '#ffffff',
-                }}
-              >
-                {status.sending ? (
-                  <span>Sending...</span>
-                ) : (
-                  <>
-                    <FaPaperPlane className="text-xs" />
-                    Send Message
-                  </>
-                )}
-              </button>
+              <MagneticButton className="w-full">
+                <button
+                  type="submit"
+                  disabled={status.sending}
+                  className="btn-primary w-full"
+                >
+                  {status.sending ? (
+                    <span>Preparing Brief...</span>
+                  ) : (
+                    <>
+                      <FaPaperPlane className="text-xs" />
+                      Send Project Inquiry
+                    </>
+                  )}
+                </button>
+              </MagneticButton>
             </form>
-          </motion.div>
-
+          </div>
         </div>
-
       </div>
     </section>
   );
