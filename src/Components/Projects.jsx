@@ -5,6 +5,7 @@ import {
   FaArrowRight, FaShareAlt, FaCheck
 } from 'react-icons/fa';
 import { TiltCard } from './InteractiveEffects.jsx';
+import ProjectPreviewMockup from './ProjectPreviewMockup.jsx';
 
 const filterTabs = ['All', 'Full Stack', 'Frontend', 'AI/ML'];
 
@@ -67,11 +68,12 @@ const Projects = ({ setActiveSection, scrollToSection, projects = [], isStandalo
         <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div className="min-w-0">
             <div
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.14em] uppercase font-semibold border"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.14em] uppercase font-bold border-2"
               style={{
                 borderColor: 'var(--border-accent)',
-                background: 'var(--accent-subtle)',
+                background: 'var(--bg-card)',
                 color: 'var(--accent)',
+                boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
               }}
             >
               <FaFolder className="text-xs" />
@@ -105,11 +107,12 @@ const Projects = ({ setActiveSection, scrollToSection, projects = [], isStandalo
               aria-label="Search projects"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl font-mono text-xs outline-none border"
+              className="w-full pl-9 pr-4 py-2.5 rounded-xl font-mono text-xs outline-none border-2"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border)',
                 color: 'var(--text-primary)',
+                boxShadow: '0 3px 0 var(--bevel-lip)',
               }}
             />
           </div>
@@ -127,11 +130,14 @@ const Projects = ({ setActiveSection, scrollToSection, projects = [], isStandalo
                     setFilter(f);
                     if (!isStandalone) setShowAll(false);
                   }}
-                  className="px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all border"
+                  className="px-4 py-2 rounded-xl font-mono text-xs font-extrabold transition-all border-2 active:translate-y-[2px]"
                   style={{
-                    background: active ? 'var(--accent)' : 'var(--bg-card)',
+                    background: active
+                      ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                      : 'var(--bg-card)',
                     borderColor: active ? 'var(--accent)' : 'var(--border)',
                     color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                    boxShadow: active ? '0 3px 0 var(--bevel-accent)' : '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   {f}
@@ -153,11 +159,11 @@ const Projects = ({ setActiveSection, scrollToSection, projects = [], isStandalo
                 key={project.id}
                 data-cursor="view"
                 maxTilt={8}
-                className="group relative min-w-0 flex flex-col rounded-2xl border overflow-hidden"
+                className="group relative min-w-0 flex flex-col rounded-2xl border-2 overflow-hidden"
                 style={{
                   background: 'var(--bg-card)',
                   borderColor: 'var(--border)',
-                  boxShadow: 'var(--shadow-card)',
+                  boxShadow: '0 6px 0 var(--bevel-lip), 0 18px 34px -10px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.16)',
                 }}
               >
                 {/* 3D Top Gradient Accent Ribbon */}
@@ -167,46 +173,66 @@ const Projects = ({ setActiveSection, scrollToSection, projects = [], isStandalo
                   style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
                 />
 
-                {/* Top Card Band */}
-                <div
-                  className="relative p-5 border-b overflow-hidden"
+                {/* 3D Project Visual Showcase */}
+                <Link
+                  to={`/projects/${project.slug || project.id}`}
+                  className="relative block aspect-[16/9] w-full overflow-hidden border-b"
                   style={{ background: 'var(--bg-base)', borderColor: 'var(--border)' }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-3 bottom-1 font-display text-4xl font-black opacity-[0.07] select-none"
-                    style={{ color: 'var(--accent)' }}
-                  >
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span
-                      className="text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border"
-                      style={{
-                        color: 'var(--accent)',
-                        borderColor: 'var(--border-accent)',
-                        background: 'var(--accent-subtle)',
-                      }}
-                    >
-                      {project.category}
-                    </span>
-
-                    {project.ownership && (
-                      <span
-                        className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border truncate max-w-[175px]"
-                        style={{
-                          borderColor: 'var(--border)',
-                          background: 'var(--bg-surface)',
-                          color: 'var(--text-muted)',
-                        }}
-                        title={project.ownership}
-                      >
-                        {project.ownership}
-                      </span>
-                    )}
+                  <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.03]">
+                    <ProjectPreviewMockup project={project} />
                   </div>
 
-                  <h3 className="font-display text-xl font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                  {/* Subtle top/bottom vignette */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: 'linear-gradient(180deg, rgba(0,0,0,0.03) 0%, transparent 50%, rgba(0,0,0,0.12) 100%)',
+                    }}
+                  />
+                </Link>
+
+                {/* Title & Badges Band */}
+                <div
+                  className="relative px-5 pt-4 pb-3.5 border-b"
+                  style={{ background: 'var(--bg-base)', borderColor: 'var(--border)' }}
+                >
+                  <div className="flex items-center justify-between gap-2 mb-2.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span
+                        className="text-[10px] font-mono font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full border flex-shrink-0"
+                        style={{
+                          color: 'var(--accent)',
+                          borderColor: 'var(--border-accent)',
+                          background: 'var(--accent-subtle)',
+                        }}
+                      >
+                        {project.category}
+                      </span>
+                      {project.ownership && (
+                        <span
+                          className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border truncate max-w-[155px]"
+                          style={{
+                            borderColor: 'var(--border)',
+                            background: 'var(--bg-surface)',
+                            color: 'var(--text-muted)',
+                          }}
+                          title={project.ownership}
+                        >
+                          {project.ownership}
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="font-display text-sm font-black opacity-40 flex-shrink-0 select-none"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-lg sm:text-xl font-bold leading-snug" style={{ color: 'var(--text-primary)' }}>
                     {project.title}
                   </h3>
                   <p className="text-xs mt-1 line-clamp-1 font-mono" style={{ color: 'var(--text-muted)' }}>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-trunorth" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b162c"/>
+      <stop offset="100%" stop-color="#172a54"/>
+    </linearGradient>
+    <linearGradient id="acc-trunorth" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <radialGradient id="glow-trunorth" cx="75%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-trunorth" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-trunorth)"/>
+  <rect width="1200" height="675" fill="url(#grid-trunorth)"/>
+  <rect width="1200" height="675" fill="url(#glow-trunorth)"/>
+
+  <!-- Floating 3D Browser Window Frame -->
+  <g transform="translate(80, 72)">
+    <rect width="1040" height="530" rx="24" fill="#0f1d3b" fill-opacity="0.88" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1.5"/>
+    <rect width="1040" height="3" rx="1.5" fill="url(#acc-trunorth)"/>
+
+    <!-- Window Chrome -->
+    <circle cx="32" cy="28" r="6" fill="#ff5f57"/>
+    <circle cx="54" cy="28" r="6" fill="#febc2e"/>
+    <circle cx="76" cy="28" r="6" fill="#28c840"/>
+    <rect x="115" y="16" width="260" height="24" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+    <text x="245" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">trunorth.app</text>
+    <line x1="0" y1="54" x2="1040" y2="54" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- Left Content -->
+    <rect x="44" y="96" width="250" height="30" rx="15" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-opacity="0.45"/>
+    <text x="169" y="116" text-anchor="middle" fill="#2563eb" font-family="monospace" font-size="12" font-weight="700">Authorize.net + SendGrid + MySQL2</text>
+
+    <text x="44" y="192" fill="#ffffff" font-family="system-ui,sans-serif" font-size="46" font-weight="900" letter-spacing="-1">TRUENORTH</text>
+    <text x="44" y="232" fill="#dbeafe" font-family="system-ui,sans-serif" font-size="20" font-weight="500">Debt Relief &amp; 4-Installment Payment Platform</text>
+
+    <!-- 3 KPI Chips -->
+    <g transform="translate(44, 285)">
+      <rect width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="18" y="44" fill="#2563eb" font-family="system-ui,sans-serif" font-size="21" font-weight="800">4-Pay</text>
+      <text x="18" y="70" fill="#94a3b8" font-family="monospace" font-size="12">Authorize.net</text>
+
+      <rect x="172" width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="190" y="44" fill="#10b981" font-family="system-ui,sans-serif" font-size="21" font-weight="800">10,000</text>
+      <text x="190" y="70" fill="#94a3b8" font-family="monospace" font-size="12">Bulk Records</text>
+
+      <rect x="344" width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="362" y="44" fill="#ffffff" font-family="system-ui,sans-serif" font-size="21" font-weight="800">SendGrid</text>
+      <text x="362" y="70" fill="#94a3b8" font-family="monospace" font-size="12">Webhook Sync</text>
+    </g>
+
+    <!-- Progress / Accent Bar -->
+    <rect x="44" y="420" width="499" height="8" rx="4" fill="#ffffff" fill-opacity="0.07"/>
+    <rect x="44" y="420" width="370" height="8" rx="4" fill="url(#acc-trunorth)"/>
+  </g>
+
+  <!-- Right Domain Visual -->
+  
+      <rect x="745" y="235" width="280" height="190" rx="18" fill="#132347" stroke="#2563eb" stroke-opacity="0.65"/>
+      <rect x="775" y="272" width="220" height="14" rx="7" fill="#ffffff" fill-opacity="0.10"/>
+      <rect x="775" y="272" width="165" height="14" rx="7" fill="#2563eb"/>
+      <circle cx="795" cy="335" r="18" fill="#2563eb"/>
+      <circle cx="855" cy="335" r="18" fill="#2563eb"/>
+      <circle cx="915" cy="335" r="18" fill="#2563eb"/>
+      <circle cx="975" cy="335" r="18" fill="#10b981" fill-opacity="0.35" stroke="#10b981" stroke-width="2"/>
+      <rect x="775" y="378" width="220" height="24" rx="8" fill="#2563eb" fill-opacity="0.28"/>
+    
+</svg>

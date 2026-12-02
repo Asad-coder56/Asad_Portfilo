@@ -53,7 +53,7 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute inset-0 grid-pattern opacity-40" />
         <div
-          className="absolute -bottom-24 left-0 w-[480px] h-[480px] rounded-full blur-[130px] opacity-30"
+          className="absolute -bottom-24 left-0 w-[520px] h-[520px] rounded-full opacity-45"
           style={{ background: 'radial-gradient(circle, var(--mesh-2) 0%, transparent 70%)' }}
         />
       </div>
@@ -63,11 +63,12 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-14">
           <div className="min-w-0">
             <span
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] font-semibold"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full border-2 font-mono text-[11px] uppercase tracking-[0.14em] font-bold"
               style={{
                 borderColor: 'var(--border-accent)',
-                background: 'var(--accent-subtle)',
+                background: 'var(--bg-card)',
                 color: 'var(--accent)',
+                boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
               }}
             >
               <FaLayerGroup className="text-xs" />
@@ -116,11 +117,13 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
                       setActiveIndex(idx);
                     }
                   }}
-                  className="group relative rounded-2xl border p-4 sm:p-6 transition-all duration-300 cursor-pointer overflow-hidden"
+                  className="group relative rounded-2xl border-2 p-4 sm:p-6 transition-all duration-200 cursor-pointer overflow-hidden"
                   style={{
                     background: isActive ? 'var(--bg-card)' : 'var(--bg-surface)',
                     borderColor: isActive ? 'var(--border-accent)' : 'var(--border)',
-                    boxShadow: isActive ? 'var(--shadow-glow)' : 'none',
+                    boxShadow: isActive
+                      ? '0 6px 0 var(--bevel-lip), 0 16px 34px -8px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.18)'
+                      : '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   {/* Active side bar */}
@@ -135,11 +138,14 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
                   <div className="flex items-start justify-between gap-3 sm:gap-4">
                     <div className="flex items-start gap-3 sm:gap-4 min-w-0">
                       <span
-                        className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg border mt-0.5 flex-shrink-0 transition-colors"
+                        className="font-mono text-xs font-extrabold px-2.5 py-1 rounded-xl border-2 mt-0.5 flex-shrink-0 transition-all"
                         style={{
-                          borderColor: isActive ? 'var(--border-accent)' : 'var(--border)',
-                          background: isActive ? 'var(--accent)' : 'var(--bg-base)',
+                          borderColor: isActive ? 'var(--accent)' : 'var(--border)',
+                          background: isActive
+                            ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                            : 'var(--bg-card)',
                           color: isActive ? 'var(--text-on-accent)' : 'var(--text-muted)',
+                          boxShadow: isActive ? '0 3px 0 var(--bevel-accent)' : '0 2px 0 var(--bevel-lip)',
                         }}
                       >
                         {svc.number}
@@ -208,11 +214,12 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
                               e.stopPropagation();
                               handleScopeService(svc);
                             }}
-                            className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-bold whitespace-nowrap px-3.5 py-2 rounded-xl border transition-all hover:-translate-y-0.5 w-full sm:w-auto flex-shrink-0"
+                            className="inline-flex items-center justify-center gap-1.5 font-mono text-xs font-extrabold whitespace-nowrap px-4 py-2 rounded-xl border transition-all hover:-translate-y-0.5 active:translate-y-[2px] w-full sm:w-auto flex-shrink-0"
                             style={{
-                              borderColor: 'var(--border-accent)',
-                              background: 'var(--accent-subtle)',
-                              color: 'var(--accent)',
+                              borderColor: 'var(--accent)',
+                              background: 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)',
+                              color: 'var(--text-on-accent)',
+                              boxShadow: '0 3px 0 var(--bevel-accent), inset 0 1px 0 rgba(255,255,255,0.28)',
                             }}
                           >
                             Start {svc.shortTag} Project <FaArrowRight className="text-[10px]" />
@@ -230,11 +237,11 @@ const ServicesSection = ({ setActiveSection, scrollToSection, onSelectNeed }) =>
           <div className="lg:col-span-5 min-w-0 lg:sticky lg:top-28">
             <TiltCard
               maxTilt={10}
-              className="rounded-3xl border overflow-hidden w-full"
+              className="rounded-3xl border-2 overflow-hidden w-full"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border-accent)',
-                boxShadow: '0 26px 60px -15px var(--shadow-color), var(--shadow-glow)',
+                boxShadow: '0 8px 0 var(--bevel-lip), 0 26px 56px -14px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.2)',
               }}
             >
               {/* Mockup Window Chrome Bar */}

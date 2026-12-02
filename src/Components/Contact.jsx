@@ -165,11 +165,12 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
         {/* Header */}
         <div className="mb-12">
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-semibold border"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-bold border-2"
             style={{
               borderColor: 'var(--border-accent)',
-              background: 'var(--accent-subtle)',
+              background: 'var(--bg-card)',
               color: 'var(--accent)',
+              boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
             }}
           >
             <FaEnvelope className="text-xs" />
@@ -199,8 +200,8 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
             {contactItems.map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-4 p-4 rounded-2xl border shadow-sm transition-all hover:-translate-y-0.5"
-                style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+                className="flex items-center gap-4 p-4 rounded-2xl border-2 transition-all hover:-translate-y-0.5"
+                style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', boxShadow: '0 4px 0 var(--bevel-lip)' }}
               >
                 <div
                   className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center border"
@@ -230,7 +231,7 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
             ))}
 
             {/* Social Links */}
-            <div className="p-5 rounded-2xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+            <div className="p-5 rounded-2xl border-2" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', boxShadow: '0 4px 0 var(--bevel-lip)' }}>
               <p className="text-[10px] font-mono tracking-[0.15em] uppercase mb-3.5" style={{ color: 'var(--text-muted)' }}>
                 Connect Directly
               </p>
@@ -242,8 +243,8 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-10 h-10 flex items-center justify-center rounded-xl border transition-transform hover:-translate-y-0.5"
-                    style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}
+                    className="w-10 h-10 flex items-center justify-center rounded-xl border-2 transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
+                    style={{ borderColor: 'var(--border)', background: 'var(--bg-surface)', color: 'var(--text-secondary)', boxShadow: '0 3px 0 var(--bevel-lip)' }}
                   >
                     <s.icon className="text-sm" />
                   </a>
@@ -278,8 +279,12 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border shadow-sm"
-              style={{ background: 'var(--bg-card)', borderColor: 'var(--border-accent)' }}
+              className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border-2"
+              style={{
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border-accent)',
+                boxShadow: '0 8px 0 var(--bevel-lip), 0 24px 50px -12px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.18)',
+              }}
             >
               <div
                 aria-hidden="true"
@@ -308,11 +313,14 @@ const Contact = ({ setActiveSection, isStandalone = false, selectedNeed = '', on
                         type="button"
                         key={opt}
                         onClick={() => handlePickNeed(opt)}
-                        className="px-3.5 py-1.5 rounded-full font-mono text-xs font-medium border transition-all"
+                        className="px-3.5 py-1.5 rounded-xl font-mono text-xs font-bold border-2 transition-all active:translate-y-[2px]"
                         style={{
-                          background: active ? 'var(--accent)' : 'var(--bg-surface)',
+                          background: active
+                            ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                            : 'var(--bg-surface)',
                           color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
                           borderColor: active ? 'var(--accent)' : 'var(--border)',
+                          boxShadow: active ? '0 3px 0 var(--bevel-accent)' : '0 2px 0 var(--bevel-lip)',
                         }}
                       >
                         {opt}

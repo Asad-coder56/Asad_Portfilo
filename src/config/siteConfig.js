@@ -9,7 +9,7 @@ export const siteConfig = {
     initials: "AK",
     roleTitle: "Full Stack Developer",
     secondaryRole: "MERN · MySQL · Python AI Engineer",
-    location: "Islamabad, Pakistan",
+    location: "Lahore, Pakistan",
     experienceYears: "2+",
     educationHighlight: "BS Software Engineering (CGPA 3.38/4.00) · Pursuing MS in SE / AI",
     availabilityBadge: "Full Stack Developer · Available for Projects",
@@ -25,7 +25,7 @@ export const siteConfig = {
     phoneHref: "tel:+923051958933",
     whatsappNumber: "923051958933",
     whatsappUrl: "https://wa.me/923051958933",
-    location: "Islamabad, Pakistan",
+    location: "Lahore, Pakistan",
   },
 
   socials: {

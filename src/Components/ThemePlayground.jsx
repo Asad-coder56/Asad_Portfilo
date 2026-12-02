@@ -47,12 +47,12 @@ const ThemePlayground = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.96 }}
             transition={{ duration: 0.25 }}
-            className="fixed top-20 right-4 sm:right-6 z-[75] flex items-center gap-2.5 px-4 py-2.5 rounded-xl border shadow-xl backdrop-blur-md max-w-[85vw]"
+            className="fixed top-20 right-4 sm:right-6 z-[75] flex items-center gap-2.5 px-4 py-2.5 rounded-xl border-2 max-w-[85vw]"
             style={{
               background: 'var(--bg-card)',
               borderColor: 'var(--border-accent)',
               color: 'var(--text-primary)',
-              boxShadow: 'var(--shadow-glow)',
+              boxShadow: '0 4px 0 var(--bevel-lip), 0 12px 24px -6px var(--shadow-color)',
             }}
           >
             <span
@@ -76,11 +76,11 @@ const ThemePlayground = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.96 }}
               transition={{ duration: 0.2 }}
-              className="mb-3 w-72 sm:w-80 rounded-2xl border p-4 shadow-2xl backdrop-blur-xl"
+              className="mb-3 w-72 sm:w-80 rounded-2xl border-2 p-4"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border-accent)',
-                boxShadow: 'var(--shadow-glow)',
+                boxShadow: '0 8px 0 var(--bevel-lip), 0 22px 44px -10px var(--shadow-color)',
               }}
               role="dialog"
               aria-label="Theme Playground"
@@ -153,12 +153,12 @@ const ThemePlayground = () => {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label="Try a theme"
-          className="group flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 rounded-full border shadow-xl backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5"
+          className="group flex items-center gap-2.5 px-3.5 py-2.5 sm:px-4 rounded-2xl border-2 transition-all duration-150 hover:-translate-y-0.5 active:translate-y-[2px]"
           style={{
             background: 'var(--bg-card)',
             borderColor: 'var(--border-accent)',
             color: 'var(--text-primary)',
-            boxShadow: 'var(--shadow-card)',
+            boxShadow: '0 4px 0 var(--bevel-lip), 0 12px 24px -6px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.16)',
           }}
         >
           <span

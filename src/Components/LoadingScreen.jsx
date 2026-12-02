@@ -50,11 +50,11 @@ const LoadingScreen = ({ onComplete }) => {
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center px-6"
           style={{ background: 'var(--bg-base)' }}
         >
-          {/* Ambient theme glow */}
+          {/* Zero-blur ambient theme glow */}
           <div
             aria-hidden="true"
-            className="absolute w-[380px] h-[380px] rounded-full blur-[110px] pointer-events-none"
-            style={{ background: 'var(--accent-glow)' }}
+            className="absolute w-[440px] h-[440px] rounded-full pointer-events-none opacity-65"
+            style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)' }}
           />
 
           <div className="relative z-10 flex flex-col items-center">

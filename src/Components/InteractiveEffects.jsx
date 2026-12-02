@@ -71,7 +71,7 @@ export const MagneticButton = ({
   );
 };
 
-/* ── 3D Tilt + Glare Card ────────────────────────────── */
+/* ── 3D Tilt + Glare Card (Zero-rerender RAF) ───────── */
 export const TiltCard = ({
   children,
   className = '',
@@ -81,33 +81,51 @@ export const TiltCard = ({
   ...props
 }) => {
   const cardRef = useRef(null);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+  const glareRef = useRef(null);
   const enabledRef = useRef(false);
+  const rafRef = useRef(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fine = window.matchMedia('(pointer: fine)').matches;
-    enabledRef.current = !reduced && fine;
+    enabledRef.current = !reduced && fine && window.innerWidth >= 1024;
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
   }, []);
 
   const handleMove = (e) => {
     if (!enabledRef.current || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const ry = (px - 0.5) * maxTilt * 2;
-    const rx = (0.5 - py) * maxTilt * 2;
-    setTilt({
-      rx,
-      ry,
-      gx: px * 100,
-      gy: py * 100,
-      active: true,
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      if (!cardRef.current) return;
+      const rect = cardRef.current.getBoundingClientRect();
+      const px = (clientX - rect.left) / rect.width;
+      const py = (clientY - rect.top) / rect.height;
+      const ry = (px - 0.5) * maxTilt * 2;
+      const rx = (0.5 - py) * maxTilt * 2;
+      cardRef.current.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      if (glareRef.current) {
+        glareRef.current.style.opacity = '1';
+        glareRef.current.style.background = `radial-gradient(circle 220px at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, var(--accent-glow), transparent 72%)`;
+      }
     });
   };
 
   const handleLeave = () => {
-    setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (cardRef.current) {
+      cardRef.current.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = '0';
+    }
   };
 
   return (
@@ -119,20 +137,16 @@ export const TiltCard = ({
       className={`relative transition-transform duration-200 ease-out will-change-transform ${className}`}
       style={{
         ...style,
-        transform: tilt.active
-          ? `perspective(900px) rotateX(${tilt.rx.toFixed(2)}deg) rotateY(${tilt.ry.toFixed(2)}deg) translateY(-3px)`
-          : 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+        transform: 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)',
       }}
       {...props}
     >
       {/* Dynamic glare layer */}
       <div
+        ref={glareRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-20"
-        style={{
-          opacity: tilt.active ? 1 : 0,
-          background: `radial-gradient(circle 220px at ${tilt.gx}% ${tilt.gy}%, var(--accent-glow), transparent 72%)`,
-        }}
+        style={{ opacity: 0 }}
       />
       {children}
     </div>

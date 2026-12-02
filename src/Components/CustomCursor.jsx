@@ -7,6 +7,8 @@ const CustomCursor = () => {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const pos = useRef({ x: -100, y: -100, rx: -100, ry: -100 });
+  const modeRef = useRef('default');
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     const check = () => {
@@ -32,37 +34,14 @@ const CustomCursor = () => {
   useEffect(() => {
     if (!enabled) return;
 
-    let rafId;
-    const onMove = (e) => {
-      pos.current.x = e.clientX;
-      pos.current.y = e.clientY;
-      setVisible(true);
-
-      const target = e.target;
-      if (!target || typeof target.closest !== 'function') {
-        setCursorMode('default');
-        return;
-      }
-
-      const cursorEl = target.closest('[data-cursor]');
-      if (cursorEl) {
-        const mode = cursorEl.getAttribute('data-cursor');
-        if (mode === 'view' || mode === 'drag' || mode === 'link') {
-          setCursorMode(mode);
-          return;
-        }
-      }
-
-      const interactive = target.closest('a, button, [role="button"], input, textarea, select, label');
-      setCursorMode(interactive ? 'link' : 'default');
-    };
-
-    const onLeave = () => setVisible(false);
+    let rafId = null;
 
     const render = () => {
       const { x, y } = pos.current;
-      pos.current.rx += (x - pos.current.rx) * 0.18;
-      pos.current.ry += (y - pos.current.ry) * 0.18;
+      const dx = x - pos.current.rx;
+      const dy = y - pos.current.ry;
+      pos.current.rx += dx * 0.22;
+      pos.current.ry += dy * 0.22;
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
@@ -70,17 +49,60 @@ const CustomCursor = () => {
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${pos.current.rx}px, ${pos.current.ry}px, 0) translate(-50%, -50%)`;
       }
-      rafId = requestAnimationFrame(render);
+
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const scheduleRender = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const onMove = (e) => {
+      pos.current.x = e.clientX;
+      pos.current.y = e.clientY;
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+      scheduleRender();
+
+      const target = e.target;
+      let nextMode = 'default';
+      if (target && typeof target.closest === 'function') {
+        const cursorEl = target.closest('[data-cursor]');
+        const attrMode = cursorEl?.getAttribute('data-cursor');
+        if (attrMode === 'view' || attrMode === 'drag' || attrMode === 'link') {
+          nextMode = attrMode;
+        } else if (target.closest('a, button, [role="button"], input, textarea, select, label')) {
+          nextMode = 'link';
+        }
+      }
+      if (nextMode !== modeRef.current) {
+        modeRef.current = nextMode;
+        setCursorMode(nextMode);
+      }
+    };
+
+    const onLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
-    rafId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('mousemove', onMove);
       document.removeEventListener('mouseleave', onLeave);
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
     };
   }, [enabled]);
 
@@ -94,7 +116,7 @@ const CustomCursor = () => {
       {/* Outer Ring */}
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 rounded-full flex items-center justify-center transition-[width,height,background-color,border-color] duration-200 ease-out"
+        className="fixed top-0 left-0 rounded-full flex items-center justify-center transition-[width,height,background-color,border-color] duration-200 ease-out will-change-transform"
         style={{
           width: `${ringSize}px`,
           height: `${ringSize}px`,
@@ -114,7 +136,7 @@ const CustomCursor = () => {
       {/* Inner Dot */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 rounded-full transition-opacity duration-150"
+        className="fixed top-0 left-0 rounded-full transition-opacity duration-150 will-change-transform"
         style={{
           width: '6px',
           height: '6px',

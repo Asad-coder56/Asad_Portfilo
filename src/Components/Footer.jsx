@@ -58,8 +58,8 @@ const Footer = () => {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <span
-                className="flex items-center justify-center w-10 h-10 rounded-xl border shadow-sm"
-                style={{ borderColor: 'var(--border-accent)', background: 'var(--bg-card)' }}
+                className="flex items-center justify-center w-10 h-10 rounded-xl border-2"
+                style={{ borderColor: 'var(--border-accent)', background: 'var(--bg-card)', boxShadow: '0 3px 0 var(--bevel-accent)' }}
               >
                 <span className="font-mono font-black text-[14px]">
                   <span style={{ color: 'var(--accent)' }}>A</span>
@@ -88,11 +88,12 @@ const Footer = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 flex items-center justify-center rounded-xl border transition-transform hover:-translate-y-0.5"
+                  className="w-9 h-9 flex items-center justify-center rounded-xl border-2 transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
                   style={{
                     borderColor: 'var(--border)',
                     background: 'var(--bg-card)',
                     color: 'var(--text-secondary)',
+                    boxShadow: '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   <s.icon className="text-sm" />
@@ -153,8 +154,8 @@ const Footer = () => {
 
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border transition-colors"
-            style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', color: 'var(--text-primary)' }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border-2 font-bold transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
+            style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', color: 'var(--text-primary)', boxShadow: '0 3px 0 var(--bevel-lip)' }}
             aria-label="Scroll to top"
           >
             Back to top <FaArrowUp className="text-xs" style={{ color: 'var(--accent)' }} />

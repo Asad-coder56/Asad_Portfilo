@@ -12,9 +12,9 @@ const workExperience = [
     company: 'Med One Solutions',
     period: 'Present',
     type: 'Co-Founder',
-    location: 'Islamabad, Pakistan',
+    location: 'Lahore, Pakistan',
     description:
-      'Co-Founder at Med One Solutions, delivering modern web platforms, full-stack applications, and UI/UX solutions.',
+      'Co-Founder at Med One Solutions in Lahore, delivering modern web platforms, full-stack applications, healthcare systems (Med One Lab), and UI/UX solutions.',
     projects: ['Web Platforms', 'Custom Apps', 'UI/UX Design'],
     tech: ['React.js', 'Node.js', 'MySQL', 'MongoDB', 'Python', 'Tailwind CSS'],
   },
@@ -104,11 +104,12 @@ const Education = ({ setActiveSection, scrollToSection }) => {
         <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="min-w-0">
             <div
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-semibold border"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.15em] uppercase font-bold border-2"
               style={{
                 borderColor: 'var(--border-accent)',
-                background: 'var(--accent-subtle)',
+                background: 'var(--bg-card)',
                 color: 'var(--accent)',
+                boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
               }}
             >
               <FaBriefcase className="text-xs" />
@@ -144,11 +145,14 @@ const Education = ({ setActiveSection, scrollToSection }) => {
                 <button
                   key={tabItem.key}
                   onClick={() => setTab(tabItem.key)}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-bold border transition-all hover:-translate-y-0.5"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-mono font-extrabold border-2 transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
                   style={{
-                    background: active ? 'var(--accent)' : 'var(--bg-card)',
+                    background: active
+                      ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                      : 'var(--bg-card)',
                     borderColor: active ? 'var(--accent)' : 'var(--border)',
                     color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
+                    boxShadow: active ? '0 3px 0 var(--bevel-accent)' : '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   <TabIconComp className="text-xs" />
@@ -191,8 +195,8 @@ const Education = ({ setActiveSection, scrollToSection }) => {
 
                   <TiltCard
                     maxTilt={4}
-                    className="rounded-2xl border overflow-hidden shadow-sm"
-                    style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+                    className="rounded-2xl border-2 overflow-hidden"
+                    style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', boxShadow: '0 6px 0 var(--bevel-lip)' }}
                   >
                     <div
                       aria-hidden="true"
@@ -289,8 +293,8 @@ const Education = ({ setActiveSection, scrollToSection }) => {
                 <TiltCard
                   key={i}
                   maxTilt={4}
-                  className="rounded-2xl border overflow-hidden shadow-sm"
-                  style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+                  className="rounded-2xl border-2 overflow-hidden"
+                  style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', boxShadow: '0 6px 0 var(--bevel-lip)' }}
                 >
                   <div
                     aria-hidden="true"

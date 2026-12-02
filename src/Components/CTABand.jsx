@@ -16,11 +16,11 @@ const CTABand = ({ scrollToSection }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div
-          className="relative rounded-3xl border overflow-hidden"
+          className="relative rounded-3xl border-2 overflow-hidden"
           style={{
             background: 'linear-gradient(135deg, var(--bg-card) 0%, var(--bg-base) 100%)',
             borderColor: 'var(--border-accent)',
-            boxShadow: 'var(--shadow-glow)',
+            boxShadow: '0 8px 0 var(--bevel-lip), 0 24px 52px -12px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.18)',
           }}
         >
           {/* Top gradient accent strip */}
@@ -30,17 +30,17 @@ const CTABand = ({ scrollToSection }) => {
             style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
           />
           <div className="relative p-6 sm:p-10 lg:p-14">
-            {/* Subtle grid & dual ambient glow */}
+            {/* Subtle grid & zero-blur dual ambient glow */}
             <div aria-hidden="true" className="absolute inset-0 grid-pattern opacity-45 pointer-events-none" />
             <div
               aria-hidden="true"
-              className="absolute -right-24 -top-24 w-80 h-80 rounded-full blur-[95px] pointer-events-none"
-              style={{ background: 'var(--accent-glow)' }}
+              className="absolute -right-24 -top-24 w-96 h-96 rounded-full pointer-events-none opacity-65"
+              style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)' }}
             />
             <div
               aria-hidden="true"
-              className="absolute -left-24 -bottom-24 w-72 h-72 rounded-full blur-[95px] pointer-events-none opacity-75"
-              style={{ background: 'var(--mesh-2)' }}
+              className="absolute -left-24 -bottom-24 w-80 h-80 rounded-full pointer-events-none opacity-55"
+              style={{ background: 'radial-gradient(circle, var(--mesh-2) 0%, transparent 70%)' }}
             />
 
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7 sm:gap-8">

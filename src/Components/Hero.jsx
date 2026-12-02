@@ -18,7 +18,7 @@ const fadeUp = (delay = 0) => ({
 
 /* ─── stat chips ─── */
 const STATS = [
-  { icon: FaRocket, value: '15', label: 'Projects' },
+  { icon: FaRocket, value: '17', label: 'Projects' },
   { icon: FaStar,   value: siteConfig.owner.experienceYears, label: 'Yrs Exp' },
   { icon: FaCode,   value: 'MERN', label: '· AI' },
 ];
@@ -97,15 +97,15 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
       ref={sectionRef}
       className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-20 sm:pt-24 pb-12 sm:pb-14"
     >
-      {/* ── Studio-Grade Architectural Background ── */}
+      {/* ── Zero-Lag Studio Architectural Background ── */}
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* 1. Visible multi-layered ambient studio lighting */}
+        {/* 1. Pure CSS multi-stop studio lighting (0 GPU blur cost) */}
         <div
           className="absolute inset-0"
           style={{
             background: `
-              radial-gradient(ellipse 65% 55% at 78% 35%, var(--accent-glow) 0%, transparent 65%),
-              radial-gradient(ellipse 50% 45% at 12% 20%, var(--accent-subtle) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 55% at 76% 36%, var(--accent-strong) 0%, var(--accent-glow) 30%, transparent 68%),
+              radial-gradient(ellipse 48% 45% at 14% 22%, var(--accent-subtle) 0%, transparent 62%),
               radial-gradient(ellipse 55% 50% at 85% 88%, var(--mesh-2) 0%, transparent 65%)
             `,
           }}
@@ -128,10 +128,10 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
 
         {/* 3. Perspective 3D horizon grid at the base of the Hero */}
         <div
-          className="absolute inset-x-0 bottom-0 h-[42%] overflow-hidden opacity-45"
+          className="absolute inset-x-0 bottom-0 h-[40%] overflow-hidden opacity-45"
           style={{
-            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%)',
-            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 100%)',
+            WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 55%, transparent 100%)',
+            maskImage: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 55%, transparent 100%)',
           }}
         >
           <div
@@ -147,21 +147,11 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
           />
         </div>
 
-        {/* 4. Soft breathing studio aura behind the right showcase */}
-        <motion.div
-          className="absolute top-[12%] right-[6%] w-[460px] h-[460px] rounded-full blur-[95px]"
-          style={{ background: 'var(--accent-strong)' }}
-          animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        />
-
-        {/* 5. Precision SVG orbital compass behind right showcase (desktop) */}
+        {/* 4. CSS-only rotating orbital compass behind right showcase (desktop only, 0 JS overhead) */}
         <div className="hidden lg:flex items-center justify-center absolute top-1/2 right-[7%] -translate-y-1/2 w-[540px] h-[540px]">
-          <motion.svg
+          <svg
             viewBox="0 0 500 500"
-            className="w-full h-full opacity-55"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+            className="w-full h-full opacity-55 hero-spin-slow will-change-transform"
           >
             <circle
               cx="250"
@@ -181,14 +171,12 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
               strokeWidth="1"
             />
             <circle cx="250" cy="12" r="4" fill="var(--accent)" />
-            <circle cx="250" cy="488" r="3" fill="var(--accent-2)" opacity="0.7" />
-          </motion.svg>
+            <circle cx="250" cy="488" r="3" fill="var(--accent-2)" opacity="0.75" />
+          </svg>
 
-          <motion.svg
+          <svg
             viewBox="0 0 500 500"
-            className="absolute inset-0 w-full h-full opacity-40"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 55, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-0 w-full h-full opacity-35 hero-spin-rev will-change-transform"
           >
             <circle
               cx="250"
@@ -199,18 +187,14 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
               strokeWidth="1"
               strokeDasharray="24 14 4 14"
             />
-          </motion.svg>
+          </svg>
         </div>
 
-        {/* 6. Subtle diagonal light sweep */}
-        <div
-          className="absolute -top-20 left-[15%] w-[120%] h-36 -rotate-12 blur-2xl opacity-45"
-          style={{
-            background: 'linear-gradient(90deg, transparent, var(--accent-glow), transparent)',
-          }}
-        />
+        {/* 5. Architectural corner crosshairs */}
+        <span className="hidden md:block absolute top-24 left-8 font-mono text-xs opacity-25" style={{ color: 'var(--accent)' }}>+</span>
+        <span className="hidden md:block absolute top-24 right-8 font-mono text-xs opacity-25" style={{ color: 'var(--accent)' }}>+</span>
 
-        {/* 7. Bottom horizon hairline */}
+        {/* 6. Bottom horizon hairline */}
         <div
           className="absolute bottom-0 inset-x-0 h-px opacity-80"
           style={{ background: 'linear-gradient(90deg, transparent 5%, var(--border-accent) 50%, transparent 95%)' }}
@@ -225,14 +209,15 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
           ═══════════════════════════════════════════════ */}
           <div className="lg:col-span-7 min-w-0 flex flex-col items-start text-left">
 
-            {/* Availability badge */}
+            {/* 3D Availability badge */}
             <motion.div {...fadeUp(0)} className="mb-4 max-w-full">
               <span
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase font-semibold border max-w-full"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] tracking-[0.06em] sm:tracking-[0.08em] uppercase font-bold border-2 max-w-full"
                 style={{
                   borderColor: 'var(--border-accent)',
-                  background: 'var(--accent-subtle)',
+                  background: 'var(--bg-card)',
                   color: 'var(--accent)',
+                  boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
                 }}
               >
                 <span className="relative flex h-2 w-2 flex-shrink-0">
@@ -337,14 +322,14 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
               </MagneticButton>
             </motion.div>
 
-            {/* Quick project idea widget */}
+            {/* 3D Quick project idea widget */}
             <motion.div
               {...fadeUp(0.34)}
-              className="w-full max-w-xl min-w-0 rounded-2xl border mb-6 overflow-hidden"
+              className="w-full max-w-xl min-w-0 rounded-2xl border-2 mb-6 overflow-hidden"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border)',
-                boxShadow: 'var(--shadow-card)',
+                boxShadow: '0 6px 0 var(--bevel-lip), 0 18px 34px -10px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.16)',
               }}
             >
               {/* Widget header bar */}
@@ -384,12 +369,16 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
                         whileTap={{ scale: 0.94 }}
                         whileHover={{ y: -2 }}
                         onClick={() => onSelectNeed?.(opt.id)}
-                        className="px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold border transition-all"
+                        className="px-3.5 py-1.5 rounded-xl font-mono text-[11px] font-bold border-2 transition-all active:translate-y-[2px]"
                         style={{
-                          background: active ? 'var(--accent)' : 'var(--bg-surface)',
+                          background: active
+                            ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                            : 'var(--bg-surface)',
                           color: active ? 'var(--text-on-accent)' : 'var(--text-secondary)',
                           borderColor: active ? 'var(--accent)' : 'var(--border)',
-                          boxShadow: active ? '0 4px 12px var(--shadow-color)' : 'none',
+                          boxShadow: active
+                            ? '0 3px 0 var(--bevel-accent), inset 0 1px 0 rgba(255,255,255,0.3)'
+                            : '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.12)',
                         }}
                       >
                         {opt.label}
@@ -423,12 +412,12 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="w-9 h-9 rounded-xl border flex items-center justify-center transition-all hover:-translate-y-1 hover:scale-110"
+                    className="w-9 h-9 rounded-xl border-2 flex items-center justify-center transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
                     style={{
                       borderColor: 'var(--border)',
                       background: 'var(--bg-card)',
-                      color: 'var(--text-muted)',
-                      boxShadow: '0 2px 8px var(--accent-glow)',
+                      color: 'var(--text-primary)',
+                      boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.16)',
                     }}
                   >
                     <s.icon className="text-sm" />
@@ -443,10 +432,11 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
                 {STATS.map((st) => (
                   <div
                     key={st.label}
-                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border"
+                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border-2"
                     style={{
-                      background: 'var(--accent-subtle)',
+                      background: 'var(--bg-card)',
                       borderColor: 'var(--border-accent)',
+                      boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.16)',
                     }}
                   >
                     <st.icon className="text-[10px] flex-shrink-0" style={{ color: 'var(--accent)' }} />
@@ -469,23 +459,23 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
             {...fadeUp(0.1)}
             className="lg:col-span-5 min-w-0 relative flex flex-col items-center lg:items-end gap-5 w-full"
           >
-            {/* Ambient halo behind card */}
+            {/* Pure gradient halo behind card (0 blur cost) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-8 rounded-full blur-3xl opacity-50"
+              className="pointer-events-none absolute -inset-12 rounded-full opacity-55"
               style={{
-                background: 'radial-gradient(circle, var(--accent-glow) 0%, var(--mesh-2) 50%, transparent 72%)',
+                background: 'radial-gradient(circle, var(--accent-glow) 0%, var(--mesh-2) 45%, transparent 72%)',
               }}
             />
 
-            {/* ── 3D Profile Card ── */}
+            {/* ── 3D Sculpted Profile Card ── */}
             <TiltCard
               maxTilt={12}
-              className="relative w-full max-w-[420px] rounded-3xl border overflow-hidden"
+              className="relative w-full max-w-[420px] rounded-3xl border-2 overflow-hidden"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border-accent)',
-                boxShadow: '0 28px 60px -16px var(--shadow-color), var(--shadow-glow)',
+                boxShadow: '0 8px 0 var(--bevel-lip), 0 28px 56px -14px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.22)',
               }}
             >
               {/* Card top gradient strip */}
@@ -518,7 +508,7 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
                       color: 'var(--text-muted)',
                     }}
                   >
-                    2+ Yrs · 15 Projects
+                    2+ Yrs · 17 Projects
                   </span>
                 </div>
 
@@ -543,14 +533,25 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
                     className="relative z-10 w-full h-full rounded-3xl object-cover object-top border-2 shadow-2xl"
                     style={{ borderColor: 'var(--accent)' }}
                   />
-                  {/* Corner badge */}
+                  {/* 3D Floating Corner Badges */}
                   <div
-                    className="absolute z-20 -bottom-2 -right-2 px-2.5 py-1 rounded-xl border font-mono text-[9px] font-black uppercase tracking-wide"
+                    className="absolute z-20 -top-2 -left-2 px-2.5 py-1 rounded-xl border-2 font-mono text-[9px] font-black uppercase tracking-wide"
                     style={{
-                      background: 'var(--accent)',
+                      background: 'var(--bg-card)',
+                      color: 'var(--accent)',
+                      borderColor: 'var(--border-accent)',
+                      boxShadow: '0 3px 0 var(--bevel-lip)',
+                    }}
+                  >
+                    17 Shipped
+                  </div>
+                  <div
+                    className="absolute z-20 -bottom-2 -right-2 px-2.5 py-1 rounded-xl font-mono text-[9px] font-black uppercase tracking-wide"
+                    style={{
+                      background: 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)',
                       color: 'var(--text-on-accent)',
                       border: '2px solid var(--bg-card)',
-                      boxShadow: '0 4px 12px var(--shadow-color)',
+                      boxShadow: '0 4px 0 var(--bevel-accent), 0 8px 16px var(--shadow-color)',
                     }}
                   >
                     MERN·AI
@@ -596,14 +597,14 @@ const Hero = ({ setActiveSection, scrollToSection, selectedNeed, onSelectNeed })
               </div>
             </TiltCard>
 
-            {/* ── Code identity card ── */}
+            {/* ── 3D Code identity card ── */}
             <TiltCard
               maxTilt={6}
-              className="w-full max-w-[420px] rounded-2xl border overflow-hidden"
+              className="w-full max-w-[420px] rounded-2xl border-2 overflow-hidden"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border)',
-                boxShadow: 'var(--shadow-card)',
+                boxShadow: '0 6px 0 var(--bevel-lip), 0 18px 34px -10px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.16)',
               }}
             >
               {/* Chrome bar */}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './Components/Header.jsx';
 import Hero from './Components/Hero.jsx';
@@ -11,17 +11,18 @@ import Education from './Components/Education.jsx';
 import CTABand from './Components/CTABand.jsx';
 import Contact from './Components/Contact.jsx';
 import Footer from './Components/Footer.jsx';
-import ProjectDetails from './Components/ProjectDetails.jsx';
 import ScrollToTop from './Components/ScrollToTop.jsx';
 import LoadingScreen from './Components/LoadingScreen.jsx';
 import CustomCursor from './Components/CustomCursor.jsx';
 import ThemePlayground from './Components/ThemePlayground.jsx';
 import FloatingWhatsApp from './Components/FloatingWhatsApp.jsx';
-import NotFound from './Components/NotFound.jsx';
 import { ScrollProgressBar, SectionTransition, ConfettiBurst } from './Components/InteractiveEffects.jsx';
 import { useTheme } from './context/ThemeContext.jsx';
 import { projectsData } from './data/projectsData.js';
 import './App.css';
+
+const ProjectDetails = lazy(() => import('./Components/ProjectDetails.jsx'));
+const NotFound = lazy(() => import('./Components/NotFound.jsx'));
 
 function App() {
   const [activeSection, setActiveSection] = useState('home');
@@ -97,7 +98,8 @@ function App() {
         />
 
         <main>
-          <Routes>
+          <Suspense fallback={<div className="min-h-screen" style={{ background: 'var(--bg-base)' }} />}>
+            <Routes>
             <Route
               path="/"
               element={
@@ -188,7 +190,8 @@ function App() {
             />
 
             <Route path="*" element={<NotFound />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </main>
 
         <Footer />

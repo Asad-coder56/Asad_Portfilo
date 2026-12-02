@@ -63,11 +63,12 @@ const ProcessSection = ({ setActiveSection, scrollToSection }) => {
         {/* Header */}
         <div className="mb-10 sm:mb-14 max-w-2xl">
           <span
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] font-semibold"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full border-2 font-mono text-[11px] uppercase tracking-[0.14em] font-bold"
             style={{
               borderColor: 'var(--border-accent)',
-              background: 'var(--accent-subtle)',
+              background: 'var(--bg-card)',
               color: 'var(--accent)',
+              boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
             }}
           >
             <FaCompass className="text-xs" />
@@ -107,23 +108,28 @@ const ProcessSection = ({ setActiveSection, scrollToSection }) => {
                     stepRefs.current[idx] = el;
                   }}
                   onClick={() => setActiveStep(idx)}
-                  className={`cursor-pointer rounded-2xl border p-5 sm:p-7 transition-all duration-300 ${
+                  className={`cursor-pointer rounded-2xl border-2 p-5 sm:p-7 transition-all duration-200 ${
                     lit ? 'lg:translate-x-1' : ''
                   }`}
                   style={{
                     background: lit ? 'var(--bg-card)' : 'var(--bg-base)',
                     borderColor: lit ? 'var(--border-accent)' : 'var(--border)',
-                    opacity: lit ? 1 : 0.68,
-                    boxShadow: lit ? 'var(--shadow-glow)' : 'none',
+                    opacity: lit ? 1 : 0.78,
+                    boxShadow: lit
+                      ? '0 6px 0 var(--bevel-lip), 0 16px 34px -8px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.18)'
+                      : '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                     <span
-                      className="font-mono text-xs font-bold px-3 py-1 rounded-full border"
+                      className="font-mono text-xs font-extrabold px-3 py-1 rounded-xl border-2"
                       style={{
-                        background: lit ? 'var(--accent)' : 'var(--bg-surface)',
+                        background: lit
+                          ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                          : 'var(--bg-surface)',
                         color: lit ? 'var(--text-on-accent)' : 'var(--text-muted)',
                         borderColor: lit ? 'var(--accent)' : 'var(--border)',
+                        boxShadow: lit ? '0 3px 0 var(--bevel-accent)' : '0 2px 0 var(--bevel-lip)',
                       }}
                     >
                       Step {step.step}
@@ -148,11 +154,11 @@ const ProcessSection = ({ setActiveSection, scrollToSection }) => {
           <div className="lg:col-span-5 min-w-0 lg:sticky lg:top-28">
             <TiltCard
               maxTilt={10}
-              className="rounded-3xl border overflow-hidden"
+              className="rounded-3xl border-2 overflow-hidden"
               style={{
                 background: 'var(--bg-card)',
                 borderColor: 'var(--border-accent)',
-                boxShadow: '0 24px 55px -15px var(--shadow-color), var(--shadow-glow)',
+                boxShadow: '0 8px 0 var(--bevel-lip), 0 24px 55px -15px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.2)',
               }}
             >
               <div
@@ -167,11 +173,14 @@ const ProcessSection = ({ setActiveSection, scrollToSection }) => {
                   <button
                     key={s.step}
                     onClick={() => setActiveStep(idx)}
-                    className="flex-1 py-1.5 rounded-lg font-mono text-[11px] font-bold transition-colors border"
+                    className="flex-1 py-1.5 rounded-xl font-mono text-[11px] font-extrabold transition-all border-2 active:translate-y-[2px]"
                     style={{
-                      background: idx === activeStep ? 'var(--accent)' : 'var(--bg-surface)',
+                      background: idx === activeStep
+                        ? 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)'
+                        : 'var(--bg-surface)',
                       color: idx === activeStep ? 'var(--text-on-accent)' : 'var(--text-muted)',
                       borderColor: idx === activeStep ? 'var(--accent)' : 'var(--border)',
+                      boxShadow: idx === activeStep ? '0 3px 0 var(--bevel-accent)' : '0 2px 0 var(--bevel-lip)',
                     }}
                     aria-label={`View process step ${s.step}: ${s.title}`}
                   >

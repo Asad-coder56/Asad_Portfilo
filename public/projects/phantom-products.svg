@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg-phantom-products" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090a0d"/>
+      <stop offset="100%" stop-color="#151820"/>
+    </linearGradient>
+    <linearGradient id="acc-phantom-products" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <radialGradient id="glow-phantom-products" cx="75%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-phantom-products" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bg-phantom-products)"/>
+  <rect width="1200" height="675" fill="url(#grid-phantom-products)"/>
+  <rect width="1200" height="675" fill="url(#glow-phantom-products)"/>
+
+  <!-- Floating 3D Browser Window Frame -->
+  <g transform="translate(80, 72)">
+    <rect width="1040" height="530" rx="24" fill="#0e1015" fill-opacity="0.88" stroke="#ef4444" stroke-opacity="0.4" stroke-width="1.5"/>
+    <rect width="1040" height="3" rx="1.5" fill="url(#acc-phantom-products)"/>
+
+    <!-- Window Chrome -->
+    <circle cx="32" cy="28" r="6" fill="#ff5f57"/>
+    <circle cx="54" cy="28" r="6" fill="#febc2e"/>
+    <circle cx="76" cy="28" r="6" fill="#28c840"/>
+    <rect x="115" y="16" width="260" height="24" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+    <text x="245" y="32" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">phantom-products.app</text>
+    <line x1="0" y1="54" x2="1040" y2="54" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <!-- Left Content -->
+    <rect x="44" y="96" width="250" height="30" rx="15" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-opacity="0.45"/>
+    <text x="169" y="116" text-anchor="middle" fill="#ef4444" font-family="monospace" font-size="12" font-weight="700">React + Tailwind v4 Store</text>
+
+    <text x="44" y="192" fill="#ffffff" font-family="system-ui,sans-serif" font-size="46" font-weight="900" letter-spacing="-1">PHANTOM PRODUCTS</text>
+    <text x="44" y="232" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="20" font-weight="500">UA Phantom 4 Athletic Footwear E-Commerce</text>
+
+    <!-- 3 KPI Chips -->
+    <g transform="translate(44, 285)">
+      <rect width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="18" y="44" fill="#ef4444" font-family="system-ui,sans-serif" font-size="21" font-weight="800">5 Drops</text>
+      <text x="18" y="70" fill="#94a3b8" font-family="monospace" font-size="12">Phantom 4</text>
+
+      <rect x="172" width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="190" y="44" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="21" font-weight="800">Mega-Menu</text>
+      <text x="190" y="70" fill="#94a3b8" font-family="monospace" font-size="12">3 Regions</text>
+
+      <rect x="344" width="155" height="92" rx="14" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.12"/>
+      <text x="362" y="44" fill="#ffffff" font-family="system-ui,sans-serif" font-size="21" font-weight="800">UPI/Card</text>
+      <text x="362" y="70" fill="#94a3b8" font-family="monospace" font-size="12">Checkout UI</text>
+    </g>
+
+    <!-- Progress / Accent Bar -->
+    <rect x="44" y="420" width="499" height="8" rx="4" fill="#ffffff" fill-opacity="0.07"/>
+    <rect x="44" y="420" width="370" height="8" rx="4" fill="url(#acc-phantom-products)"/>
+  </g>
+
+  <!-- Right Domain Visual -->
+  
+      <rect x="745" y="235" width="280" height="190" rx="18" fill="#11131a" stroke="#ef4444" stroke-opacity="0.45"/>
+      <path d="M785 365 Q855 310 920 335 Q965 352 995 340 L995 375 L785 375 Z" fill="#ef4444" fill-opacity="0.32" stroke="#f87171" stroke-width="2"/>
+      <text x="885" y="285" text-anchor="middle" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="20" font-weight="800" letter-spacing="2">UA PHANTOM 4</text>
+      <text x="885" y="405" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">RUN SHOE TECH · STREET DRIP</text>
+    
+</svg>

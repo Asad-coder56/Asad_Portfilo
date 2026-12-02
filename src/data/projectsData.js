@@ -2,6 +2,7 @@ export const projectsData = [
     {
         id: 1,
         slug: "cuemetrics",
+        image: "/projects/cuemetrics.svg",
         title: "CueMetrics",
         subtitle: "Enterprise Cue Sports Club & Tournament Management SaaS Platform",
         period: "2025 – Present",
@@ -28,6 +29,7 @@ export const projectsData = [
     {
         id: 2,
         slug: "trunorth",
+        image: "/projects/trunorth.svg",
         title: "TrueNorth",
         subtitle: "Debt Relief, Settlement & Installment Payment Platform",
         period: "2025 – Present",
@@ -54,6 +56,7 @@ export const projectsData = [
     {
         id: 3,
         slug: "recruiter",
+        image: "/projects/recruiter.svg",
         title: "GI 2 AI Talent (RECRUITER)",
         subtitle: "AI & Tech Professional Talent Marketplace Platform",
         period: "2025 – 2026",
@@ -79,6 +82,7 @@ export const projectsData = [
     {
         id: 4,
         slug: "highbridge-snooker",
+        image: "/projects/highbridge-snooker.svg",
         title: "EliteSnooker (Highbridge)",
         subtitle: "Snooker Club, League & Tournament Booking Platform",
         period: "2025 – 2026",
@@ -87,7 +91,7 @@ export const projectsData = [
         category: "Full Stack",
         description: "Full-stack snooker league management platform built with a 4-developer team. Features 24/7 online booking for 3 tables, lifetime stat engine, divisional leagues, and JWT-secured interfaces.",
         fullDescription: "EliteSnooker (berrowandhighbridgesnookerleague.co.uk) is a live snooker league management platform for players, club members, and administrators. Built with a 4-developer team using React.js, Node.js, Express.js, and MySQL (Sequelize). Delivered 24/7 online booking for 3 tables, a stat engine for lifetime metrics (highest breaks, frame win/loss ratios, head-to-head records), and support for divisional leagues and tournaments. Fixed a critical performance issue: a 9-step league-creation form generated heavy data, causing leagues to fail or take 3–4 minutes. Resolved it with database indexing and caching. Secured with JWT authentication for players and administrators.",
-        tech: ["React.js", "Node.js", "Express.js", "MySQL", "Sequelize ORM", "JWT", "Tailwind CSS", "Node-Cron"],
+        tech: ["React.js", "Node.js", "Express.js", "MySQL2", "JWT", "Tailwind CSS", "@dnd-kit", "Phosphor Icons", "fast-csv"],
         features: [
             "24/7 Online Booking for 3 Snooker Tables with Real-Time Slot Status",
             "Stat Engine: Lifetime Highest Breaks, Frame Win/Loss Ratios, Head-to-Head Records",
@@ -104,6 +108,7 @@ export const projectsData = [
     {
         id: 5,
         slug: "scsm",
+        image: "/projects/scsm.svg",
         title: "SCSM — Smart Complaint System",
         subtitle: "AI-Driven Multi-Tier Civic Complaint & Automated Triage Platform",
         period: "2025 – 2026",
@@ -129,6 +134,7 @@ export const projectsData = [
     {
         id: 6,
         slug: "fineflow",
+        image: "/projects/fineflow.svg",
         title: "FineFlow SaaS",
         subtitle: "Automated Fleet & Penalty Charge Notice (PCN) SaaS",
         period: "2025 – Present",
@@ -137,7 +143,7 @@ export const projectsData = [
         category: "Frontend",
         description: "Automated fleet traffic fine management SaaS featuring automated email scanning, driver fine appeals, role-based dashboards, Stripe billing, and an integrated Groq AI assistant.",
         fullDescription: "FineFlow is an enterprise SaaS platform built for transport fleet operators, admins, and drivers to automate PCN (Penalty Charge Notice) management. Designed the responsive React 19 UI with Tailwind CSS v4 and Framer Motion, and integrated an AI chatbot assistant powered by the Groq SDK. The platform handles IMAP email fine scanning, automatic vehicle-driver matching, multi-step appeal submission workflows, Stripe tier billing, and PDF receipt downloads.",
-        tech: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Groq AI SDK", "Recharts", "Stripe API", "Node.js", "MySQL"],
+        tech: ["React 19", "Vite", "Tailwind CSS v4", "Framer Motion", "Groq AI SDK", "Chart.js", "jsPDF", "Stripe API", "Node.js", "Cloudinary"],
         features: [
             "Integrated Groq AI Assistant for Traffic Fine Policies & Dispute Guidance",
             "Driver & Fleet Manager Dispute & Appeal Submission Workflow",
@@ -154,6 +160,7 @@ export const projectsData = [
     {
         id: 7,
         slug: "watt-machinery",
+        image: "/projects/watt-machinery.svg",
         title: "Watt Machinery",
         subtitle: "Industrial B2B Laser & Metal Fabrication Machinery Catalog",
         period: "2025",
@@ -178,6 +185,7 @@ export const projectsData = [
     {
         id: 8,
         slug: "matchxpert",
+        image: "/projects/matchxpert.svg",
         title: "MatchXpert AI",
         subtitle: "AI-Powered Resume Builder, ATS Job Matching & Rewriter",
         period: "2025 – 2026",
@@ -186,7 +194,7 @@ export const projectsData = [
         category: "Frontend",
         description: "Live AI resume optimization platform that parses uploaded resumes, calculates ATS scores using OpenAI, rewrites bullet points, and handles credit-based usage. Has processed resumes for ~40 users.",
         fullDescription: "MatchXpert is a live AI-powered resume building and career optimization SaaS that has processed resumes for about 40 users. Integrated the OpenAI API to parse uploaded resumes and compare them with a target job description, returning strengths, weaknesses, and rewrite suggestions. Developed the client frontend using React.js, Material-UI (MUI), and Tailwind CSS. Designed the credit-based usage system, the ATS-friendly resume builder, and centralized user profile system. Implemented JWT-based authentication and Stripe SDK payment checkout for credit packages.",
-        tech: ["React.js", "Material-UI", "Tailwind CSS", "OpenAI API", "Stripe SDK", "JWT", "Node.js", "MySQL"],
+        tech: ["React.js", "Material-UI", "@react-pdf/renderer", "OpenAI API", "Stripe SDK", "Cloudinary", "Node.js", "Express.js"],
         features: [
             "OpenAI Resume vs Job Description Analyzer — Strengths, Weaknesses & Rewrite Suggestions",
             "ATS-Friendly Resume Builder & Centralized User Profile System",
@@ -203,6 +211,7 @@ export const projectsData = [
     {
         id: 9,
         slug: "moms-natural",
+        image: "/projects/moms-natural.svg",
         title: "Mom's Natural",
         subtitle: "Multi-Lingual Organic Food E-Commerce & Brand Showcase",
         period: "2025 – 2026",
@@ -227,6 +236,7 @@ export const projectsData = [
     {
         id: 10,
         slug: "humanlyk9",
+        image: "/projects/humanlyk9.svg",
         title: "HumanlyK9",
         subtitle: "Fresh Human-Grade Dog Food Subscription Service",
         period: "2025",
@@ -251,6 +261,7 @@ export const projectsData = [
     {
         id: 11,
         slug: "vtax",
+        image: "/projects/vtax.svg",
         title: "VTAX Solutions",
         subtitle: "Multi-Disciplinary Enterprise IoT & Software Solutions Portal",
         period: "2025",
@@ -274,6 +285,7 @@ export const projectsData = [
     {
         id: 12,
         slug: "bookdesign",
+        image: "/projects/bookdesign.svg",
         title: "BookDesign Flipbook",
         subtitle: "Stanza-Aware Digital 3D Flipbook Reader & Poetry Engine",
         period: "2025 – 2026",
@@ -282,7 +294,7 @@ export const projectsData = [
         category: "Frontend",
         description: "Interactive digital 3D flipbook application with custom stanza-aware pagination parsing Edgar Allan Poe literature from PoetryDB API.",
         fullDescription: "BookDesign is an interactive digital flipbook reader developed for AAFI Designs agency. Built with React 19, Vite, Tailwind CSS v4, and react-pageflip. Engineered a custom stanza-aware typesetting parser algorithm in bookService.js that dynamically computes line breaks and stanza groupings from PoetryDB API to prevent poetry stanzas from awkwardly splitting across 3D page turn flips.",
-        tech: ["React 19", "Vite", "react-pageflip", "PoetryDB API", "Tailwind CSS v4", "Lucide React"],
+        tech: ["React 19", "Vite", "react-pageflip", "PoetryDB API", "Tailwind CSS v4", "Node.js", "Express.js", "MySQL2", "Sequelize"],
         features: [
             "3D Page-Flipping Reader with Hard Covers & Realistic Page Shadows",
             "Stanza-Aware Smart Typesetting & Dynamic Pagination Engine",
@@ -297,6 +309,7 @@ export const projectsData = [
     {
         id: 13,
         slug: "mra-developers",
+        image: "/projects/mra-developers.svg",
         title: "MRA Developers Showcase",
         subtitle: "Interactive 3D WebGL Agency Portfolio & Visualizer",
         period: "2025 – 2026",
@@ -305,7 +318,7 @@ export const projectsData = [
         category: "Frontend",
         description: "High-performance digital agency portfolio featuring WebGL fluid background, 3D Plexus particles, Three.js tilt cards, and GSAP scroll triggers.",
         fullDescription: "MRA Developer is the official agency portfolio and client-facing digital showcase for software engineering and UI/UX services. Designed the frontend interface using React 19, Vite, Three.js (@react-three/fiber), Framer Motion, and GSAP. Integrated custom WebGL fluid canvas effects, 2D/3D particle visualizers, animated stats counters, and interactive 3D tilt case study cards for client projects.",
-        tech: ["React 19", "Three.js", "@react-three/fiber", "GSAP", "Framer Motion", "Tailwind CSS v4", "Yup"],
+        tech: ["React 19", "Three.js", "@react-three/fiber", "Spline 3D", "GSAP", "Framer Motion", "Tailwind CSS v4", "Yup"],
         features: [
             "Global Interactive WebGL Fluid & 3D Plexus Particle Canvas",
             "Interactive 3D Tilt Card Grid with Scroll Progress Indicators",
@@ -320,6 +333,7 @@ export const projectsData = [
     {
         id: 14,
         slug: "phantom-products",
+        image: "/projects/phantom-products.svg",
         title: "PhantomProducts",
         subtitle: "Under Armour UA Phantom 4 Athletic Footwear E-Commerce Site",
         period: "2025",
@@ -344,6 +358,7 @@ export const projectsData = [
     {
         id: 15,
         slug: "wise-ai",
+        image: "/projects/wise-ai.svg",
         title: "WISE AI",
         subtitle: "AI-Powered Student Performance Predictor & Syllabus Recommender",
         period: "2024 – 2025",
@@ -365,5 +380,55 @@ export const projectsData = [
         liveDemo: false,
         status: "Completed",
         color: "teal"
+    },
+    {
+        id: 16,
+        slug: "techsolutions",
+        image: "/projects/techsolutions.svg",
+        title: "TechSolutions",
+        subtitle: "Futuristic Electronics & Hardware E-Commerce Platform",
+        period: "2026",
+        role: "Full Stack Developer",
+        ownership: "Freelance Project",
+        category: "Full Stack",
+        description: "Full-stack futuristic electronics & hardware e-commerce store built with React 19, TypeScript, Tailwind CSS v4, and Express v5 + MySQL2, featuring dynamic merchandising, cart, wishlist, and admin management.",
+        fullDescription: "TechSolutions is a full-stack futuristic electronics and tech hardware e-commerce platform delivered as a freelance project. Built with React 19, TypeScript, Vite, Tailwind CSS v4, and Styled Components on the frontend, paired with a Node.js + Express v5 + MySQL2 backend API. Features a custom futuristic hero & electric grid UI, live product catalog with category filtering, interactive cart with fly-to-cart animations, wishlist, customer account & order history, JWT + bcryptjs authentication, Multer product image uploads, and an admin merchandising dashboard.",
+        tech: ["React 19", "TypeScript", "Tailwind CSS v4", "Styled Components", "Node.js", "Express v5", "MySQL2", "JWT", "Multer"],
+        features: [
+            "Futuristic Hardware Storefront with Electric Grid & Fly-To-Cart Animations",
+            "Full E-Commerce Flow: Product Catalog, Cart, Wishlist, Checkout & Order Tracking",
+            "Admin Merchandising Dashboard with Product & Homepage Section Management",
+            "Secure JWT Authentication, bcryptjs Hashing & Role-Based Access Control",
+            "MySQL2 Relational Backend with Schema Migrations & Multer Media Uploads"
+        ],
+        github: "https://github.com/Asad-coder56",
+        liveDemo: false,
+        status: "Completed",
+        color: "cyan"
+    },
+    {
+        id: 17,
+        slug: "med-one-lab",
+        image: "/projects/med-one-lab.svg",
+        title: "Med One Lab Digital",
+        subtitle: "Diagnostic Lab, Home Sample Collection & Patient Portal (Lahore)",
+        period: "2026 – Present",
+        role: "Co-Founder & Full Stack Developer",
+        ownership: "Med One Solutions",
+        category: "Full Stack",
+        description: "Full-stack healthcare & diagnostic laboratory platform in Lahore featuring a searchable lab test catalog, home sample collection booking, patient portal, jsPDF reports, and employee clock-in system.",
+        fullDescription: "Med One Lab Digital is a comprehensive healthcare and diagnostic laboratory web platform built for Med One Lab in Lahore, Pakistan. Engineered with React 18, Vite, Tailwind CSS v4, PWA support, and jsPDF on the frontend, backed by a Node.js, Express, and MySQL2 API secured with Helmet and rate limiting. Includes a searchable diagnostic test catalog with detailed test prep pages, Home Health sample collection booking, Branches & Doctors directories, Patient Portal for test results & jsPDF report downloads, Employee Clock-in/out attendance tracking, and an Admin operations console.",
+        tech: ["React 18", "Vite", "Tailwind CSS v4", "PWA", "jsPDF", "Node.js", "Express.js", "MySQL2", "Nodemailer", "Helmet"],
+        features: [
+            "Searchable Diagnostic Test Catalog & Detailed Preparation Guides",
+            "Home Health Sample Collection Booking & WhatsApp Triage Integration",
+            "Patient Portal with Online Lab Reports & jsPDF Printable Receipts",
+            "Employee Clock-In/Out Attendance & Multi-Branch Operations Console",
+            "PWA-Ready Offline Support, Express Rate Limiting & Helmet Security"
+        ],
+        github: "https://github.com/Asad-coder56",
+        liveDemo: false,
+        status: "In Progress",
+        color: "emerald"
     }
 ];

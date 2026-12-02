@@ -121,11 +121,12 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
         <div className="mb-10 sm:mb-12 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div className="min-w-0">
             <div
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.14em] uppercase font-semibold border"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-4 rounded-full font-mono text-[11px] tracking-[0.14em] uppercase font-bold border-2"
               style={{
                 borderColor: 'var(--border-accent)',
-                background: 'var(--accent-subtle)',
+                background: 'var(--bg-card)',
                 color: 'var(--accent)',
+                boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
               }}
             >
               <FaCode className="text-xs" />
@@ -150,8 +151,12 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
           </div>
 
           <div
-            className="flex-shrink-0 flex items-center gap-4 px-5 py-3 rounded-2xl border shadow-sm self-start sm:self-auto"
-            style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+            className="flex-shrink-0 flex items-center gap-4 px-5 py-3 rounded-2xl border-2 self-start sm:self-auto"
+            style={{
+              background: 'var(--bg-card)',
+              borderColor: 'var(--border)',
+              boxShadow: '0 4px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.18)',
+            }}
           >
             <div className="text-center">
               <div className="text-2xl font-black leading-none" style={{ color: 'var(--text-primary)' }}>2+</div>
@@ -176,10 +181,13 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
                 <button
                   key={c.id}
                   onClick={() => setActiveIdx(i)}
-                  className="group relative text-left px-5 py-4 rounded-2xl border transition-all duration-200 cursor-pointer"
+                  className="group relative text-left px-5 py-4 rounded-2xl border-2 transition-all duration-150 cursor-pointer active:translate-y-[2px]"
                   style={{
-                    background: active ? 'var(--accent-subtle)' : 'var(--bg-card)',
+                    background: active ? 'var(--bg-card)' : 'var(--bg-surface)',
                     borderColor: active ? 'var(--border-accent)' : 'var(--border)',
+                    boxShadow: active
+                      ? '0 5px 0 var(--bevel-lip), 0 12px 24px -8px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.18)'
+                      : '0 3px 0 var(--bevel-lip)',
                   }}
                 >
                   <div className="flex items-center justify-between">
@@ -212,8 +220,12 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
 
             {/* What I Build */}
             <div
-              className="mt-1 p-5 rounded-2xl border"
-              style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}
+              className="mt-1 p-5 rounded-2xl border-2"
+              style={{
+                background: 'var(--bg-card)',
+                borderColor: 'var(--border)',
+                boxShadow: '0 5px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.16)',
+              }}
             >
               <p className="text-[11px] font-mono tracking-[0.15em] uppercase mb-3.5 font-semibold" style={{ color: 'var(--text-muted)' }}>
                 What I build
@@ -246,11 +258,11 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
                   <TiltCard
                     key={skill.name}
                     maxTilt={10}
-                    className="group relative min-w-0 p-4 sm:p-5 rounded-2xl border overflow-hidden"
+                    className="group relative min-w-0 p-4 sm:p-5 rounded-2xl border-2 overflow-hidden"
                     style={{
                       background: 'linear-gradient(160deg, var(--bg-card) 0%, var(--bg-surface) 100%)',
                       borderColor: 'var(--border)',
-                      boxShadow: 'var(--shadow-card)',
+                      boxShadow: '0 5px 0 var(--bevel-lip), 0 12px 24px -8px rgba(0,0,0,0.14), inset 0 1px 0 rgba(255,255,255,0.18)',
                     }}
                   >
                     <div
@@ -311,11 +323,12 @@ const Skills = ({ setActiveSection, scrollToSection }) => {
             ].map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1.5 rounded-full text-[11px] font-mono border"
+                className="px-3 py-1.5 rounded-xl text-[11px] font-mono font-semibold border-2"
                 style={{
                   borderColor: 'var(--border)',
                   background: 'var(--bg-card)',
                   color: 'var(--text-secondary)',
+                  boxShadow: '0 2px 0 var(--bevel-lip)',
                 }}
               >
                 {tag}

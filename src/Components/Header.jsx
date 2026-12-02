@@ -27,7 +27,7 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
   ];
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24);
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -79,71 +79,48 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
-          isScrolled ? 'py-2' : 'py-4'
-        }`}
-        style={
-          isScrolled
-            ? {
-                backgroundColor: 'var(--header-bg)',
-                borderBottom: '1px solid var(--border)',
-                backdropFilter: 'blur(24px)',
-                WebkitBackdropFilter: 'blur(24px)',
-                boxShadow: '0 4px 24px -4px var(--accent-glow)',
-              }
-            : {}
-        }
-      >
-        {/* Accent glow line at top of header when scrolled */}
-        {isScrolled && (
-          <div
-            className="absolute top-0 left-0 right-0 h-[1.5px]"
-            style={{
-              background: 'linear-gradient(90deg, transparent 0%, var(--accent) 30%, var(--accent-2) 70%, transparent 100%)',
-              opacity: 0.6,
-            }}
-          />
-        )}
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <header className="fixed top-0 left-0 w-full z-50 px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4 pointer-events-none">
+        <div
+          className={`pointer-events-auto max-w-7xl mx-auto rounded-2xl border-2 transition-all duration-300 ${
+            isScrolled ? 'px-3.5 sm:px-5 py-2' : 'px-4 sm:px-6 py-2.5'
+          }`}
+          style={{
+            backgroundColor: isScrolled
+              ? 'var(--header-bg)'
+              : 'color-mix(in srgb, var(--bg-card) 86%, transparent)',
+            borderColor: isScrolled ? 'var(--border-accent)' : 'var(--border)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            boxShadow: isScrolled
+              ? '0 5px 0 var(--bevel-lip), 0 16px 36px -10px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.16)'
+              : '0 4px 0 var(--bevel-lip), 0 12px 28px -10px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.14)',
+          }}
+        >
           <div className="flex items-center justify-between gap-3">
-
-            {/* ── LOGO ── */}
+            {/* ── 3D SCULPTED LOGO CUBE ── */}
             <Link
               to="/"
               onClick={handleLogoClick}
               className="group flex items-center gap-3 select-none min-w-0 flex-shrink-0"
               aria-label="Muhammad Asad Kamal Shah — Full Stack Developer"
             >
-              {/* Logo mark — layered squares with glow */}
-              <div className="relative w-10 h-10 flex-shrink-0">
-                {/* outer glow ring */}
-                <span
-                  className="absolute inset-0 rounded-xl blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: 'var(--accent-glow)' }}
-                />
-                {/* rotating accent square on hover */}
-                <span
-                  className="absolute inset-[2px] rounded-lg border transition-all duration-500 group-hover:rotate-12 group-hover:scale-105"
-                  style={{ borderColor: 'var(--border-accent)', background: 'var(--accent-subtle)' }}
-                />
-                {/* main square */}
-                <span
-                  className="relative flex items-center justify-center w-10 h-10 rounded-xl"
-                  style={{ background: 'var(--bg-card)', border: '1.5px solid var(--border-accent)' }}
-                >
-                  <span className="font-mono font-black text-[14px] tracking-tighter leading-none z-10">
-                    <span style={{ color: 'var(--accent)' }}>{siteConfig.owner.initials[0]}</span>
-                    <span style={{ color: 'var(--text-primary)' }}>{siteConfig.owner.initials[1]}</span>
-                  </span>
+              <div
+                className="relative flex items-center justify-center w-10 h-10 rounded-xl border-2 transition-all duration-200 group-hover:-translate-y-0.5 group-active:translate-y-[2px]"
+                style={{
+                  background: 'linear-gradient(165deg, var(--bg-elevated) 0%, var(--bg-card) 100%)',
+                  borderColor: 'var(--border-accent)',
+                  boxShadow: '0 4px 0 var(--bevel-accent), 0 8px 16px -4px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.28)',
+                }}
+              >
+                <span className="font-mono font-black text-[15px] tracking-tighter leading-none">
+                  <span style={{ color: 'var(--accent)' }}>{siteConfig.owner.initials[0]}</span>
+                  <span style={{ color: 'var(--text-primary)' }}>{siteConfig.owner.initials[1]}</span>
                 </span>
               </div>
 
-              {/* Brand text */}
               <div className="flex flex-col leading-none gap-[3px] min-w-0">
                 <span
-                  className="text-xs sm:text-sm font-bold tracking-[0.05em] uppercase truncate"
+                  className="text-xs sm:text-sm font-extrabold tracking-[0.04em] uppercase truncate"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {siteConfig.owner.shortName}
@@ -161,18 +138,19 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
               </div>
             </Link>
 
-            {/* ── DESKTOP NAV ── */}
+            {/* ── 3D KEYCAP DESKTOP NAV ── */}
             <nav
-              className="hidden lg:flex items-center gap-0.5 px-2 py-1.5 rounded-2xl border"
+              className="hidden lg:flex items-center gap-1.5 p-1 rounded-xl border"
               style={{
-                background: 'color-mix(in srgb, var(--bg-card) 70%, transparent)',
-                borderColor: 'var(--border-muted)',
-                backdropFilter: 'blur(12px)',
+                background: 'var(--bg-surface)',
+                borderColor: 'var(--border)',
+                boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.12)',
               }}
               aria-label="Primary Navigation"
             >
               {navItems.map((item) => {
                 const active = isActive(item.path, item.id);
+                const hovered = hoveredItem === item.id;
                 return (
                   <a
                     key={item.id}
@@ -180,46 +158,45 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
                     onClick={(e) => handleNavClick(item, e)}
                     onMouseEnter={() => setHoveredItem(item.id)}
                     onMouseLeave={() => setHoveredItem(null)}
-                    className="relative px-3.5 py-1.5 rounded-xl transition-all duration-200 group"
-                    style={{
-                      background: active
-                        ? 'var(--accent-subtle)'
-                        : hoveredItem === item.id
-                        ? 'var(--bg-surface)'
-                        : 'transparent',
-                    }}
+                    className={`relative px-3.5 py-1.5 rounded-lg font-mono text-[11.5px] font-bold tracking-wide transition-all duration-150 ${
+                      active
+                        ? '-translate-y-[1px]'
+                        : hovered
+                        ? '-translate-y-[1px]'
+                        : ''
+                    } active:translate-y-[1px]`}
+                    style={
+                      active
+                        ? {
+                            background: 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)',
+                            color: 'var(--text-on-accent)',
+                            boxShadow: '0 3px 0 var(--bevel-accent), inset 0 1px 0 rgba(255,255,255,0.32)',
+                          }
+                        : {
+                            background: hovered ? 'var(--bg-card)' : 'transparent',
+                            color: hovered ? 'var(--text-primary)' : 'var(--text-muted)',
+                            boxShadow: hovered ? '0 2px 0 var(--bevel-lip)' : 'none',
+                          }
+                    }
                   >
-                    <span
-                      className="relative z-10 font-mono text-[11.5px] font-semibold tracking-wide"
-                      style={{
-                        color: active ? 'var(--accent)' : 'var(--text-muted)',
-                      }}
-                    >
-                      {item.label}
-                    </span>
-                    {active && (
-                      <span
-                        className="absolute bottom-[3px] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full"
-                        style={{ background: 'var(--accent)' }}
-                      />
-                    )}
+                    {item.label}
                   </a>
                 );
               })}
             </nav>
 
-            {/* ── ACTIONS ── */}
+            {/* ── 3D TACTILE ACTIONS ── */}
             <div className="flex items-center gap-2 flex-shrink-0">
-              {/* Resume download */}
+              {/* 3D CV Button */}
               <a
                 href={cvFile}
                 download="Muhammad_Asad_Kamal_Shah_CV.pdf"
-                className="hidden xl:flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[10.5px] font-semibold border transition-all hover:-translate-y-0.5"
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl font-mono text-[10.5px] font-bold border-2 transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
                 style={{
                   borderColor: 'var(--border)',
                   background: 'var(--bg-card)',
-                  color: 'var(--text-secondary)',
-                  boxShadow: '0 2px 8px var(--accent-glow)',
+                  color: 'var(--text-primary)',
+                  boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.18)',
                 }}
                 aria-label="Download Resume PDF"
               >
@@ -227,34 +204,35 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
                 CV
               </a>
 
-              {/* Theme toggle */}
+              {/* 3D Theme Keycap */}
               <button
                 onClick={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
                   cycleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
                 }}
-                className="w-9 h-9 flex items-center justify-center rounded-xl border transition-all hover:-translate-y-0.5 hover:scale-105"
+                className="w-9 h-9 flex items-center justify-center rounded-xl border-2 transition-all hover:-translate-y-0.5 active:translate-y-[2px]"
                 style={{
                   borderColor: 'var(--border)',
                   background: 'var(--bg-card)',
                   color: 'var(--accent)',
-                  boxShadow: '0 2px 8px var(--accent-glow)',
+                  boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.18)',
                 }}
                 title={`Theme: ${activeTheme.name}`}
-                aria-label={`Switch theme`}
+                aria-label="Switch theme"
               >
                 <FaPalette className="text-xs" />
               </button>
 
-              {/* CTA */}
+              {/* 3D Primary CTA */}
               <MagneticButton>
                 <button
                   onClick={(e) => handleNavClick({ id: 'contact', path: '#contact' }, e)}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 md:px-4 py-2 rounded-xl font-mono text-[11px] font-bold uppercase tracking-wider transition-all active:scale-95 hover:-translate-y-0.5 whitespace-nowrap"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-mono text-[11px] font-extrabold uppercase tracking-wider border transition-all hover:-translate-y-0.5 active:translate-y-[2px] whitespace-nowrap"
                   style={{
-                    background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%)',
+                    background: 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)',
+                    borderColor: 'var(--accent)',
                     color: 'var(--text-on-accent)',
-                    boxShadow: '0 4px 18px -2px var(--shadow-color), inset 0 1px 0 rgba(255,255,255,0.22)',
+                    boxShadow: '0 4px 0 var(--bevel-accent), 0 10px 20px -6px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.34)',
                   }}
                 >
                   Get a Free Quote
@@ -262,14 +240,15 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
                 </button>
               </MagneticButton>
 
-              {/* Hamburger */}
+              {/* 3D Mobile Menu Button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border transition-all"
+                className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl border-2 transition-all active:translate-y-[2px]"
                 style={{
                   borderColor: 'var(--border)',
                   background: 'var(--bg-card)',
                   color: 'var(--text-primary)',
+                  boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.18)',
                 }}
                 aria-label="Toggle navigation"
                 aria-expanded={isMenuOpen}
@@ -289,12 +268,11 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
         }`}
         style={{
           background: 'var(--bg-base)',
-          borderLeft: '1px solid var(--border)',
+          borderLeft: '2px solid var(--border)',
           backdropFilter: 'blur(20px)',
-          boxShadow: '-8px 0 40px rgba(0,0,0,0.3)',
+          boxShadow: '-12px 0 40px rgba(0,0,0,0.3)',
         }}
       >
-        {/* Drawer header */}
         <div
           className="flex items-center justify-between px-5 py-4 border-b"
           style={{ borderColor: 'var(--border)' }}
@@ -304,22 +282,26 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
               className="w-2 h-2 rounded-full animate-pulse"
               style={{ background: 'var(--accent)' }}
             />
-            <span className="font-mono text-xs tracking-widest uppercase" style={{ color: 'var(--text-muted)' }}>
+            <span className="font-mono text-xs tracking-widest uppercase font-bold" style={{ color: 'var(--text-muted)' }}>
               Menu
             </span>
           </div>
           <button
             onClick={() => setIsMenuOpen(false)}
             aria-label="Close menu"
-            className="w-8 h-8 flex items-center justify-center rounded-xl border"
-            style={{ borderColor: 'var(--border)', color: 'var(--text-primary)', background: 'var(--bg-card)' }}
+            className="w-8 h-8 flex items-center justify-center rounded-xl border-2 active:translate-y-[2px]"
+            style={{
+              borderColor: 'var(--border)',
+              color: 'var(--text-primary)',
+              background: 'var(--bg-card)',
+              boxShadow: '0 2px 0 var(--bevel-lip)',
+            }}
           >
             <FaTimes className="text-xs" />
           </button>
         </div>
 
-        {/* Nav links */}
-        <nav className="flex flex-col flex-1 px-4 py-5 gap-1.5 overflow-y-auto" aria-label="Mobile Navigation">
+        <nav className="flex flex-col flex-1 px-4 py-5 gap-2 overflow-y-auto" aria-label="Mobile Navigation">
           {navItems.map((item, i) => {
             const active = isActive(item.path, item.id);
             return (
@@ -327,22 +309,30 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
                 key={item.id}
                 href={item.path}
                 onClick={(e) => handleNavClick(item, e)}
-                className="flex items-center gap-3 px-4 py-3 rounded-xl font-mono text-sm transition-all"
-                style={{
-                  background: active ? 'var(--accent-subtle)' : 'transparent',
-                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                  border: active ? '1px solid var(--border-accent)' : '1px solid transparent',
-                }}
+                className="flex items-center gap-3 px-4 py-3 rounded-xl font-mono text-sm font-bold transition-all border"
+                style={
+                  active
+                    ? {
+                        background: 'linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%)',
+                        color: 'var(--text-on-accent)',
+                        borderColor: 'var(--accent)',
+                        boxShadow: '0 3px 0 var(--bevel-accent), inset 0 1px 0 rgba(255,255,255,0.28)',
+                      }
+                    : {
+                        background: 'var(--bg-card)',
+                        color: 'var(--text-secondary)',
+                        borderColor: 'var(--border)',
+                        boxShadow: '0 2px 0 var(--bevel-lip)',
+                      }
+                }
               >
-                <span className="text-[10px] opacity-40 font-bold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[10px] opacity-60 font-bold">{String(i + 1).padStart(2, '0')}</span>
                 <span>{item.label}</span>
-                {active && <span className="ml-auto w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />}
               </a>
             );
           })}
         </nav>
 
-        {/* Drawer footer */}
         <div className="px-5 py-5 space-y-3 border-t" style={{ borderColor: 'var(--border)' }}>
           <button
             onClick={(e) => handleNavClick({ id: 'contact', path: '#contact' }, e)}
@@ -356,7 +346,6 @@ const Header = ({ activeSection, onSectionChange, scrollToSection, onLogoEasterE
         </div>
       </div>
 
-      {/* Drawer overlay */}
       {isMenuOpen && (
         <div
           className="fixed inset-0 z-[85] backdrop-blur-sm lg:hidden"

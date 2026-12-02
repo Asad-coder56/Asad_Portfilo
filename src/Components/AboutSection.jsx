@@ -76,10 +76,10 @@ const AboutSection = ({ setActiveSection, scrollToSection }) => {
         scrollMarginTop: '4rem',
       }}
     >
-      {/* Subtle Ambient Glow */}
+      {/* Subtle Ambient Glow (0 blur cost) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[520px] h-[520px] rounded-full blur-[130px] opacity-35"
+        className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] rounded-full opacity-50"
         style={{ background: 'radial-gradient(circle, var(--mesh-1) 0%, transparent 70%)' }}
       />
 
@@ -87,11 +87,12 @@ const AboutSection = ({ setActiveSection, scrollToSection }) => {
         {/* Eyebrow */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
           <span
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border font-mono text-[11px] uppercase tracking-[0.14em] font-semibold"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border-2 font-mono text-[11px] uppercase tracking-[0.14em] font-bold"
             style={{
               borderColor: 'var(--border-accent)',
-              background: 'var(--accent-subtle)',
+              background: 'var(--bg-card)',
               color: 'var(--accent)',
+              boxShadow: '0 3px 0 var(--bevel-lip), inset 0 1px 0 rgba(255,255,255,0.2)',
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} />
@@ -122,11 +123,11 @@ const AboutSection = ({ setActiveSection, scrollToSection }) => {
           {/* Developer Profile Card */}
           <TiltCard
             maxTilt={7}
-            className="lg:col-span-5 min-w-0 relative rounded-3xl border overflow-hidden flex flex-col justify-between"
+            className="lg:col-span-5 min-w-0 relative rounded-3xl border-2 overflow-hidden flex flex-col justify-between"
             style={{
               background: 'var(--bg-card)',
               borderColor: 'var(--border-accent)',
-              boxShadow: 'var(--shadow-card)',
+              boxShadow: '0 8px 0 var(--bevel-lip), 0 24px 50px -12px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.2)',
             }}
           >
             {/* Top gradient accent strip */}
@@ -186,11 +187,12 @@ const AboutSection = ({ setActiveSection, scrollToSection }) => {
                   {CORE_STACK.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2.5 py-1 rounded-lg border font-mono text-[10.5px] font-semibold"
+                      className="px-2.5 py-1 rounded-xl border-2 font-mono text-[10.5px] font-bold"
                       style={{
-                        background: 'var(--accent-subtle)',
+                        background: 'var(--bg-surface)',
                         borderColor: 'var(--border)',
                         color: 'var(--accent)',
+                        boxShadow: '0 2px 0 var(--bevel-lip)',
                       }}
                     >
                       {tech}
@@ -225,11 +227,11 @@ const AboutSection = ({ setActiveSection, scrollToSection }) => {
                 <TiltCard
                   key={item.title}
                   maxTilt={8}
-                  className="relative min-w-0 rounded-2xl border p-5 sm:p-6 flex flex-col justify-between overflow-hidden group"
+                  className="relative min-w-0 rounded-2xl border-2 p-5 sm:p-6 flex flex-col justify-between overflow-hidden group"
                   style={{
                     background: 'var(--bg-card)',
                     borderColor: 'var(--border)',
-                    boxShadow: 'var(--shadow-card)',
+                    boxShadow: '0 6px 0 var(--bevel-lip), 0 14px 28px -8px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.16)',
                   }}
                 >
                   {/* Top glowing accent edge */}

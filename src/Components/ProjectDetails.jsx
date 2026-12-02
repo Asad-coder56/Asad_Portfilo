@@ -6,6 +6,8 @@ import {
   FaCalendarAlt, FaTag, FaCode, FaRocket,
   FaUsers, FaCheckCircle, FaFolder, FaShareAlt, FaCheck
 } from 'react-icons/fa';
+import { TiltCard } from './InteractiveEffects.jsx';
+import ProjectPreviewMockup from './ProjectPreviewMockup.jsx';
 
 const ProjectDetails = ({ projects }) => {
   const { id } = useParams();
@@ -55,8 +57,9 @@ const ProjectDetails = ({ projects }) => {
       style={{ background: 'var(--bg-base)' }}
     >
       <div
-        className="absolute top-0 right-0 w-[560px] h-[560px] rounded-full blur-[150px] -z-10 translate-x-1/3 -translate-y-1/3 pointer-events-none"
-        style={{ background: 'var(--accent-subtle)' }}
+        aria-hidden="true"
+        className="absolute top-0 right-0 w-[620px] h-[620px] rounded-full -z-10 translate-x-1/3 -translate-y-1/3 pointer-events-none opacity-60"
+        style={{ background: 'radial-gradient(circle, var(--accent-glow) 0%, transparent 70%)' }}
       />
 
       <div className="max-w-7xl mx-auto relative z-10 w-full">
@@ -70,11 +73,12 @@ const ProjectDetails = ({ projects }) => {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/projects"
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-[13px] font-medium transition-all group border"
+              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl text-[13px] font-bold transition-all group border-2 active:translate-y-[2px]"
               style={{
                 borderColor: 'var(--border)',
                 background: 'var(--bg-card)',
                 color: 'var(--text-primary)',
+                boxShadow: '0 3px 0 var(--bevel-lip)',
               }}
             >
               <FaArrowLeft className="group-hover:-translate-x-1 transition-transform" style={{ color: 'var(--accent)' }} />
@@ -84,11 +88,12 @@ const ProjectDetails = ({ projects }) => {
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold border transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold border-2 transition-all active:translate-y-[2px]"
               style={{
                 borderColor: 'var(--border-accent)',
-                background: 'var(--accent-subtle)',
+                background: 'var(--bg-card)',
                 color: 'var(--accent)',
+                boxShadow: '0 3px 0 var(--bevel-lip)',
               }}
             >
               {copiedLink ? <FaCheck /> : <FaShareAlt />}
@@ -108,8 +113,13 @@ const ProjectDetails = ({ projects }) => {
         </motion.div>
 
         {/* Hero Section */}
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 mb-16 items-end">
-          <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 mb-12 items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-7 min-w-0"
+          >
             <div className="flex flex-wrap items-center gap-2 mb-5">
               <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-[10px] font-mono tracking-[0.2em] uppercase font-bold border"
@@ -127,11 +137,11 @@ const ProjectDetails = ({ projects }) => {
               )}
             </div>
 
-            <h1 className="font-display text-[clamp(2.2rem,5.5vw,4.2rem)] font-black leading-[1.06] tracking-tight mb-5" style={{ color: 'var(--text-primary)' }}>
+            <h1 className="font-display text-[clamp(2.2rem,5vw,3.9rem)] font-black leading-[1.06] tracking-tight mb-4" style={{ color: 'var(--text-primary)' }}>
               {project.title}
             </h1>
 
-            <p className="text-base sm:text-lg leading-relaxed max-w-xl" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-base sm:text-lg leading-relaxed max-w-2xl" style={{ color: 'var(--text-muted)' }}>
               {project.subtitle}
             </p>
           </motion.div>
@@ -140,15 +150,15 @@ const ProjectDetails = ({ projects }) => {
             initial={{ opacity: 0, x: 16 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="flex flex-col sm:flex-row flex-wrap gap-4 lg:justify-end"
+            className="lg:col-span-5 min-w-0 flex flex-col sm:flex-row flex-wrap gap-4 lg:justify-end"
           >
             {project.github && (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-3 p-5 rounded-2xl w-full sm:w-[190px] border transition-all hover:-translate-y-1"
-                style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}
+                className="group flex flex-col gap-3 p-5 rounded-2xl w-full sm:w-[190px] border-2 transition-all hover:-translate-y-1 active:translate-y-[2px]"
+                style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', boxShadow: '0 5px 0 var(--bevel-lip)' }}
               >
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent-subtle)', color: 'var(--accent)' }}>
                   <FaGithub className="text-lg" />
@@ -167,8 +177,8 @@ const ProjectDetails = ({ projects }) => {
                 href={project.liveDemo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col gap-3 p-5 rounded-2xl w-full sm:w-[190px] border transition-all hover:-translate-y-1"
-                style={{ borderColor: 'var(--border-accent)', background: 'var(--bg-card)' }}
+                className="group flex flex-col gap-3 p-5 rounded-2xl w-full sm:w-[190px] border-2 transition-all hover:-translate-y-1 active:translate-y-[2px]"
+                style={{ borderColor: 'var(--border-accent)', background: 'var(--bg-card)', boxShadow: '0 5px 0 var(--bevel-lip)' }}
               >
                 <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--accent-subtle)', color: 'var(--accent)' }}>
                   <FaExternalLinkAlt className="text-sm" />
@@ -184,10 +194,62 @@ const ProjectDetails = ({ projects }) => {
           </motion.div>
         </div>
 
+        {/* 3D Browser Showcase Frame */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.12 }}
+          className="mb-14"
+        >
+          <TiltCard
+            maxTilt={5}
+            className="rounded-3xl border-2 overflow-hidden"
+            style={{
+              background: 'var(--bg-card)',
+              borderColor: 'var(--border-accent)',
+              boxShadow: '0 8px 0 var(--bevel-lip), 0 28px 60px -16px var(--shadow-color), inset 0 1.5px 0 rgba(255,255,255,0.2)',
+            }}
+          >
+            {/* macOS Studio Chrome Bar */}
+            <div
+              className="flex items-center justify-between px-4 sm:px-6 py-3 border-b"
+              style={{ background: 'var(--bg-surface)', borderColor: 'var(--border)' }}
+            >
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#ff5f57' }} />
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#febc2e' }} />
+                <span className="w-2.5 h-2.5 rounded-full" style={{ background: '#28c840' }} />
+              </div>
+              <div
+                className="px-3 py-1 rounded-lg border font-mono text-[11px] truncate max-w-[260px] sm:max-w-md"
+                style={{
+                  background: 'var(--bg-base)',
+                  borderColor: 'var(--border)',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                {project.liveDemo || `medonesolutions.dev/projects/${project.slug}`}
+              </div>
+              <span className="text-[10px] font-mono uppercase tracking-widest hidden sm:inline" style={{ color: 'var(--accent)' }}>
+                {project.status || 'Live'}
+              </span>
+            </div>
+
+            <div className="relative aspect-[16/9] sm:aspect-[16/8] w-full overflow-hidden" style={{ background: 'var(--bg-base)' }}>
+              <ProjectPreviewMockup project={project} tall />
+            </div>
+          </TiltCard>
+        </motion.div>
+
         {/* Content Grid */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-8 flex flex-col gap-12">
-            <section className="p-6 sm:p-8 rounded-3xl border" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
+          <div className="lg:col-span-8 min-w-0 flex flex-col gap-12">
+            <section className="relative overflow-hidden p-6 sm:p-8 rounded-3xl border-2" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)', boxShadow: '0 6px 0 var(--bevel-lip)' }}>
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px]"
+                style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
+              />
               <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-3" style={{ color: 'var(--text-primary)' }}>
                 <span className="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style={{ background: 'var(--accent-subtle)', color: 'var(--accent)' }}>
                   <FaFolder />
@@ -209,10 +271,11 @@ const ProjectDetails = ({ projects }) => {
                 </h2>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {project.features.map((feature, i) => (
-                    <div
+                    <TiltCard
                       key={i}
-                      className="flex gap-4 p-5 rounded-2xl border shadow-sm"
-                      style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}
+                      maxTilt={5}
+                      className="flex gap-4 p-5 rounded-2xl border-2"
+                      style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', boxShadow: '0 4px 0 var(--bevel-lip)' }}
                     >
                       <div className="text-xs font-mono font-bold pt-0.5" style={{ color: 'var(--accent)' }}>
                         {String(i + 1).padStart(2, '0')}
@@ -220,15 +283,20 @@ const ProjectDetails = ({ projects }) => {
                       <p className="text-sm font-medium leading-relaxed" style={{ color: 'var(--text-primary)' }}>
                         {feature}
                       </p>
-                    </div>
+                    </TiltCard>
                   ))}
                 </div>
               </section>
             )}
           </div>
 
-          <div className="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-28">
-            <div className="p-7 rounded-2xl border shadow-sm" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
+          <div className="lg:col-span-4 min-w-0 flex flex-col gap-6 lg:sticky lg:top-28">
+            <div className="relative overflow-hidden p-7 rounded-2xl border-2" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', boxShadow: '0 6px 0 var(--bevel-lip)' }}>
+              <div
+                aria-hidden="true"
+                className="absolute top-0 inset-x-0 h-[2px]"
+                style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
+              />
               <div className="flex flex-col gap-5">
                 {project.role && (
                   <div>

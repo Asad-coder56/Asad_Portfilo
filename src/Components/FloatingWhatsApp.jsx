@@ -14,17 +14,18 @@ const FloatingWhatsApp = () => {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp with Med One Solutions"
-        className="group relative flex items-center gap-2.5 px-3.5 py-3 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-transform duration-200 hover:-translate-y-1 active:scale-95"
+        className="group relative flex items-center gap-2.5 px-3.5 py-3 sm:px-4 sm:py-3 rounded-2xl border transition-all duration-150 hover:-translate-y-1 active:translate-y-[2px]"
         style={{
-          background: '#16a34a',
+          background: 'linear-gradient(180deg, #22c55e 0%, #16a34a 100%)',
+          borderColor: '#22c55e',
           color: '#ffffff',
-          boxShadow: '0 8px 28px rgba(22, 163, 74, 0.40)',
+          boxShadow: '0 4px 0 #15803d, 0 12px 28px rgba(22, 163, 74, 0.42), inset 0 1.5px 0 rgba(255,255,255,0.3)',
         }}
       >
         {/* Soft pulse ring */}
         <span
           aria-hidden="true"
-          className="wa-pulse-ring absolute inset-0 rounded-full pointer-events-none"
+          className="wa-pulse-ring absolute inset-0 rounded-2xl pointer-events-none"
           style={{ border: '2px solid #22c55e' }}
         />
 
